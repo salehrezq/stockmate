@@ -103,6 +103,12 @@ public class MainRun {
         //Schedule a job for the event-dispatching thread:
         //creating and showing this application's GUI.
         javax.swing.SwingUtilities.invokeLater(() -> {
+            /**
+             * ensure preallocator is set. Do the same job of
+             * Connect.ensurePreallocatorIsSet() but in JVM level. While the
+             * latter do it in the DB level.
+             */
+            System.setProperty("derby.language.sequence.preallocator", "1");
             Connect.buildDatabaseIfNotExist();
             FlatLightLaf.setup();
             UIManager.put("Table.showVerticalLines", true);

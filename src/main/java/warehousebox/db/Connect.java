@@ -26,6 +26,8 @@ package warehousebox.db;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -61,7 +63,30 @@ public class Connect {
     public static void buildDatabaseIfNotExist() {
         Flyway flyway = Flyway.configure().dataSource(DB_URL, USER, PASS).load();
         flyway.migrate();
+        Connect.ensurePreallocatorIsSet();
         Connect.createScrapperRecipient();
+    }
+
+    public static void ensurePreallocatorIsSet() {
+        String sql = "VALUES SYSCS_UTIL.SYSCS_GET_DATABASE_PROPERTY(?)";
+        try (PreparedStatement check = Connect.getConnection().prepareStatement(sql)) {
+            check.setString(1, "derby.language.sequence.preallocator");
+            try (ResultSet rs = check.executeQuery()) {
+                if (rs.next()) {
+                    String currentValue = rs.getString(1);
+                    if (!"1".equals(currentValue)) {
+                        try (PreparedStatement set = Connect.getConnection().prepareStatement(
+                                "CALL SYSCS_UTIL.SYSCS_SET_DATABASE_PROPERTY(?, ?)")) {
+                            set.setString(1, "derby.language.sequence.preallocator");
+                            set.setString(2, "1");
+                            set.execute();
+                        }
+                    }
+                }
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(Connect.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 
     /**
