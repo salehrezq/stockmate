@@ -31,6 +31,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
 import org.flywaydb.core.Flyway;
 import warehousebox.db.model.Recipient;
 
@@ -43,12 +44,15 @@ public class Connect {
     // JDBC driver name and database URL
     private static final String JDBC_DRIVER = "org.apache.derby.jdbc.EmbeddedDriver";
     //  Database credentials
+    private static final String APP_DIR_NAME = "warehouse-box";
     private static final String DB_NAME = "warehouse-box-db";
     private static final String USER = "root";
     private static final String PASS = "$%^1Rt!&*d!21";
 
     private static final String DB_URL = "jdbc:derby:"
             + System.getProperty("user.home")
+            + File.separator
+            + APP_DIR_NAME
             + File.separator
             + DB_NAME + ";create=true;territory=en_US;collation=TERRITORY_BASED:PRIMARY";
 
@@ -66,6 +70,7 @@ public class Connect {
         Connect.ensurePreallocatorIsSet();
         Connect.createScrapperRecipient();
     }
+
 
     public static void ensurePreallocatorIsSet() {
         String sql = "VALUES SYSCS_UTIL.SYSCS_GET_DATABASE_PROPERTY(?)";

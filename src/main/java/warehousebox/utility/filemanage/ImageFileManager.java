@@ -44,8 +44,9 @@ import javax.imageio.ImageIO;
 public class ImageFileManager {
 
     private static final String HOME = System.getProperty("user.home");
+    private static final String APP_DIR_NAME = "warehouse-box";
     private static final String slash = File.separator;
-    private static final String appImagesPath = HOME + slash + "warehouse-box-images";
+    private static final String appImagesPath = HOME + slash + APP_DIR_NAME + slash + "warehouse-box-images";
 
     public static boolean copyFileUsingJava7Files(File file, String newGeneratedName, String directoryName) {
         boolean success = false;
