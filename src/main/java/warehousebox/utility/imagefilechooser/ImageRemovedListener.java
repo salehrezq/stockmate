@@ -31,5 +31,5 @@ import warehousebox.db.model.Image;
  */
 public interface ImageRemovedListener {
 
-    public void imageRemoved(Image removedImage);
+    void imageRemoved(Image removedImage);
 }

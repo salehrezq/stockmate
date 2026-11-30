@@ -23,36 +23,30 @@
  */
 package warehousebox.panel.inbounds;
 
-import java.awt.Frame;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import net.miginfocom.swing.MigLayout;
-import warehousebox.utility.singularlisting.ListableItemForm;
 import com.github.lgooddatepicker.components.DatePicker;
 import com.github.lgooddatepicker.components.DatePickerSettings;
 import com.github.lgooddatepicker.optionalusertools.DateChangeListener;
 import com.github.lgooddatepicker.zinternaltools.DateChangeEvent;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
+import net.miginfocom.swing.MigLayout;
 import warehousebox.db.CRUDInbounds;
 import warehousebox.db.model.Inbound;
 import warehousebox.db.model.ItemMeta;
 import warehousebox.db.model.Source;
+import warehousebox.utility.singularlisting.ListableItemForm;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
 /**
  *
@@ -60,22 +54,25 @@ import warehousebox.db.model.Source;
  */
 public class InboundDialog extends JDialog {
 
-    private JPanel container;
-    private JTextField tfQuantity;
-    private ListableItemForm formFieldSource;
-    private JLabel lbQuantity, lbQuantityUnit, lbBalance, lbDate;
-    private int itemId;
-    private JButton btnSubmit;
-    private DatePicker datePicker;
-    private DatePickerSettings datePickerSettings;
-    private LocalDate selectedDate;
-    private DateChangeHandler dateChangeHandler;
     private static ArrayList<InboundCRUDListener> inboundCRUDListeners;
-    private ItemMeta itemMeta;
-    private Inbound inbound;
-    private QuantityValidateHandler quantityValidateHandler;
     private final Pattern pattern = Pattern.compile("(^[0-9]{1,8}(\\.[0-9]{1,2})?)");
     private final Color colorError = new Color(255, 255, 0);
+    private final JPanel container;
+    private final JTextField tfQuantity;
+    private final ListableItemForm formFieldSource;
+    private final JLabel lbQuantity;
+    private final JLabel lbQuantityUnit;
+    private final JLabel lbBalance;
+    private final JLabel lbDate;
+    private final JButton btnSubmit;
+    private final DatePicker datePicker;
+    private final DateChangeHandler dateChangeHandler;
+    private final QuantityValidateHandler quantityValidateHandler;
+    private int itemId;
+    private DatePickerSettings datePickerSettings;
+    private LocalDate selectedDate;
+    private ItemMeta itemMeta;
+    private Inbound inbound;
 
     public InboundDialog(Frame owner, String title, boolean modal) {
         super(owner, title, modal);
@@ -144,27 +141,19 @@ public class InboundDialog extends JDialog {
     }
 
     public void addInboundCRUDListener(InboundCRUDListener inboundCRUDListener) {
-        this.inboundCRUDListeners.add(inboundCRUDListener);
+        inboundCRUDListeners.add(inboundCRUDListener);
     }
 
     public void notifyCreated(Inbound inbound) {
-        this.inboundCRUDListeners.forEach((inboundCRUDListener) -> {
+        inboundCRUDListeners.forEach((inboundCRUDListener) -> {
             inboundCRUDListener.created(inbound);
         });
     }
 
     public void notifyUpdated(Inbound inbound, BigDecimal oldQuantity) {
-        this.inboundCRUDListeners.forEach((inboundCRUDListener) -> {
+        inboundCRUDListeners.forEach((inboundCRUDListener) -> {
             inboundCRUDListener.updated(inbound, oldQuantity);
         });
-    }
-
-    private class DateChangeHandler implements DateChangeListener {
-
-        @Override
-        public void dateChanged(DateChangeEvent event) {
-            selectedDate = datePicker.getDate();
-        }
     }
 
     private void resetFields() {
@@ -184,6 +173,14 @@ public class InboundDialog extends JDialog {
         }
     }
 
+    private class DateChangeHandler implements DateChangeListener {
+
+        @Override
+        public void dateChanged(DateChangeEvent event) {
+            selectedDate = datePicker.getDate();
+        }
+    }
+
     private class BtnSubmitHandler implements ActionListener {
 
         boolean isFieldsFilled;
@@ -192,7 +189,7 @@ public class InboundDialog extends JDialog {
         public void actionPerformed(ActionEvent e) {
             isFieldsFilled = (!tfQuantity.getText().isBlank() && formFieldSource.getSelectedValue() != null);
 
-            if (isFieldsFilled == false) {
+            if (!isFieldsFilled) {
                 String message = "Missing fields:\n";
                 if (tfQuantity.getText().isBlank()) {
                     message += "\n";

@@ -23,28 +23,20 @@
  */
 package warehousebox.utility.recipientslisting;
 
-import java.awt.Adjustable;
-import java.awt.BorderLayout;
-import java.awt.Dimension;
+import warehousebox.db.CRUDRecipients;
+import warehousebox.db.QueryWordsProcessor;
+import warehousebox.db.model.Recipient;
+import warehousebox.panel.menus.ResultLimitSizePreference;
+import warehousebox.utility.scrollbarthin.ScrollBarThin;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.Box;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
-import warehousebox.utility.scrollbarthin.ScrollBarThin;
-import warehousebox.db.CRUDRecipients;
-import warehousebox.db.QueryWordsProcessor;
-import warehousebox.db.model.Recipient;
-import warehousebox.panel.menus.ResultLimitSizePreference;
 
 /**
  *
@@ -52,20 +44,23 @@ import warehousebox.panel.menus.ResultLimitSizePreference;
  */
 public class RecipientForm extends JPanel {
 
-    private JPanel container, panelSearch, panelList;
-    private JLabel label;
-    private JTextField tfSearch;
-    private ScrollBarThin scrollBarThinTfSearch;
-    private JButton btnSearch, btnLoadMore;
-    private ListOfRecipients listOfListable;
-    private JList listing;
-    // private ActionListener btnListener;
-    private RecipientForm thisListableItemManageClass;
-    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
     private static int LIMIT,
             OFFSET;
+    private final JPanel container;
+    private final JPanel panelSearch;
+    private final JPanel panelList;
+    private final JLabel label;
+    private final JTextField tfSearch;
+    private final ScrollBarThin scrollBarThinTfSearch;
+    private final JButton btnSearch;
+    private final JButton btnLoadMore;
+    private final ListOfRecipients listOfListable;
+    private final JList listing;
+    // private ActionListener btnListener;
+    private final RecipientForm thisListableItemManageClass;
+    private final List<LoadMoreEnabledListener> loadMoreEnabledListeners;
+    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
     private String[] searchedWordsImmutableCopy;
-    private List<LoadMoreEnabledListener> loadMoreEnabledListeners;
 
     public RecipientForm() {
         //   super(owner, title, modal);

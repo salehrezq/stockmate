@@ -31,7 +31,7 @@ import warehousebox.db.model.RecipientImage;
  */
 public interface RecipientImageCRUDListener {
 
-    public void updated(RecipientImage recipientImage);
+    void updated(RecipientImage recipientImage);
 
-    public void deleted();
+    void deleted();
 }

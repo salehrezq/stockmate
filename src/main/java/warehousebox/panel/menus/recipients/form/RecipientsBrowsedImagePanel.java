@@ -23,20 +23,19 @@
  */
 package warehousebox.panel.menus.recipients.form;
 
-import java.awt.Dimension;
+import net.coobird.thumbnailator.Thumbnails;
+import warehousebox.db.model.RecipientImage;
+import warehousebox.panel.menus.recipients.form.imagefilechooser.ImageSelectedListener;
+
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.imageio.ImageIO;
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import net.coobird.thumbnailator.Thumbnails;
-import warehousebox.db.model.RecipientImage;
-import warehousebox.panel.menus.recipients.form.imagefilechooser.ImageSelectedListener;
 
 /**
  *
@@ -44,10 +43,10 @@ import warehousebox.panel.menus.recipients.form.imagefilechooser.ImageSelectedLi
  */
 public class RecipientsBrowsedImagePanel implements ImageSelectedListener {
 
-    private JPanel container;
-    private JLabel lbImage;
-    private BufferedImage bufferedImageThumbnailed;
     private final BufferedImage bufferedImagePlaceholder;
+    private final JPanel container;
+    private final JLabel lbImage;
+    private BufferedImage bufferedImageThumbnailed;
     private RecipientImage recipientImage;
     private RecipientImage recipientImageFromDB;
     /**

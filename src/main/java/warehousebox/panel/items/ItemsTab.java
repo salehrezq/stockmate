@@ -23,9 +23,8 @@
  */
 package warehousebox.panel.items;
 
-import java.awt.BorderLayout;
-import javax.swing.JPanel;
-import javax.swing.JSplitPane;
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -33,16 +32,16 @@ import javax.swing.JSplitPane;
  */
 public class ItemsTab extends JPanel {
 
-    private JSplitPane splitRightAndLeftPanes;
-    private JSplitPane splitSearchAndItemsListPane;
-    private JPanel panelGatherLeft;
-    private JPanel panelGatherRight;
-    private ItemsSearchPane itemsSearchPane;
-    private ItemsSearchLogic itemsSearchLogic;
-    private JPanel panelItemsList;
-    private NameAndSpecDisplayFields nameAndSpecDisplayFields;
-    private ItemsList itemsList;
-    private ItemImage itemsImages;
+    private final JSplitPane splitRightAndLeftPanes;
+    private final JSplitPane splitSearchAndItemsListPane;
+    private final JPanel panelGatherLeft;
+    private final JPanel panelGatherRight;
+    private final ItemsSearchPane itemsSearchPane;
+    private final ItemsSearchLogic itemsSearchLogic;
+    private final JPanel panelItemsList;
+    private final NameAndSpecDisplayFields nameAndSpecDisplayFields;
+    private final ItemsList itemsList;
+    private final ItemImage itemsImages;
 
     public ItemsTab() {
 

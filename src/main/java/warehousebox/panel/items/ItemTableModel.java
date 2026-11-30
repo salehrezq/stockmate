@@ -23,12 +23,13 @@
  */
 package warehousebox.panel.items;
 
+import warehousebox.db.model.ItemMeta;
+import warehousebox.db.model.QuantityUnit;
+
+import javax.swing.table.AbstractTableModel;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.table.AbstractTableModel;
-import warehousebox.db.model.ItemMeta;
-import warehousebox.db.model.QuantityUnit;
 
 /**
  *
@@ -36,16 +37,16 @@ import warehousebox.db.model.QuantityUnit;
  */
 public class ItemTableModel extends AbstractTableModel {
 
-    private String[] columnNames
+    private final String[] columnNames
             = {
-                "ID",
-                "Name",
-                "Specification",
-                "Balance",
-                "Unit"
-            };
+            "ID",
+            "Name",
+            "Specification",
+            "Balance",
+            "Unit"
+    };
 
-    private List<ItemMeta> itemsMeta;
+    private final List<ItemMeta> itemsMeta;
 
     public ItemTableModel() {
         itemsMeta = new ArrayList<>();
@@ -95,18 +96,12 @@ public class ItemTableModel extends AbstractTableModel {
         ItemMeta itemMeta = getItemMeta(row);
 
         return switch (column) {
-            case 0 ->
-                itemMeta.getId();
-            case 1 ->
-                itemMeta.getName();
-            case 2 ->
-                itemMeta.getSpecification();
-            case 3 ->
-                itemMeta.getBalance();
-            case 4 ->
-                itemMeta.getQuantityUnit().getName();
-            default ->
-                null;
+            case 0 -> itemMeta.getId();
+            case 1 -> itemMeta.getName();
+            case 2 -> itemMeta.getSpecification();
+            case 3 -> itemMeta.getBalance();
+            case 4 -> itemMeta.getQuantityUnit().getName();
+            default -> null;
         };
     }
 
@@ -114,16 +109,11 @@ public class ItemTableModel extends AbstractTableModel {
     public void setValueAt(Object value, int row, int column) {
         ItemMeta itemMeta = getItemMeta(row);
         switch (column) {
-            case 0 ->
-                itemMeta.setId((int) value);
-            case 1 ->
-                itemMeta.setName((String) value);
-            case 2 ->
-                itemMeta.setSpecification((String) value);
-            case 3 ->
-                itemMeta.setBalance((BigDecimal) value);
-            case 4 ->
-                itemMeta.setQuantityUnit((QuantityUnit) value);
+            case 0 -> itemMeta.setId((int) value);
+            case 1 -> itemMeta.setName((String) value);
+            case 2 -> itemMeta.setSpecification((String) value);
+            case 3 -> itemMeta.setBalance((BigDecimal) value);
+            case 4 -> itemMeta.setQuantityUnit((QuantityUnit) value);
         }
 
         fireTableCellUpdated(row, column);

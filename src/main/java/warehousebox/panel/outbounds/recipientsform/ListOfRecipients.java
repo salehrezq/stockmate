@@ -23,14 +23,10 @@
  */
 package warehousebox.panel.outbounds.recipientsform;
 
-import java.awt.Component;
-import java.awt.Dimension;
-import javax.swing.DefaultListCellRenderer;
-import javax.swing.DefaultListModel;
-import javax.swing.JList;
-import javax.swing.JScrollPane;
-import javax.swing.ListSelectionModel;
 import warehousebox.db.model.Recipient;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -38,9 +34,9 @@ import warehousebox.db.model.Recipient;
  */
 public class ListOfRecipients {
 
-    private JList list;
-    private DefaultListModel listModel;
-    private JScrollPane scrollPane;
+    private final JList list;
+    private final DefaultListModel listModel;
+    private final JScrollPane scrollPane;
 
     public ListOfRecipients() {
         list = new JList();
@@ -92,18 +88,17 @@ public class ListOfRecipients {
 
         @Override
         public Component getListCellRendererComponent(JList<?> list,
-                Object item,
-                int index,
-                boolean isSelected,
-                boolean cellHasFocus) {
+                                                      Object item,
+                                                      int index,
+                                                      boolean isSelected,
+                                                      boolean cellHasFocus) {
 
             super.getListCellRendererComponent(list,
                     item,
                     index,
                     isSelected,
                     cellHasFocus);
-            if (item != null && (item instanceof Recipient)) {
-                Recipient listable = (Recipient) item;
+            if (item != null && (item instanceof Recipient listable)) {
                 setText(listable.getName());
             }
             return this;

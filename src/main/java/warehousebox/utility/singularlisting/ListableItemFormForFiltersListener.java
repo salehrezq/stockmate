@@ -29,5 +29,5 @@ package warehousebox.utility.singularlisting;
  */
 public interface ListableItemFormForFiltersListener {
 
-    public void selectedListable(Listable listable);
+    void selectedListable(Listable listable);
 }

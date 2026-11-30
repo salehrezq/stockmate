@@ -23,23 +23,20 @@
  */
 package warehousebox.panel.menus.recipients;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.util.List;
-import javax.swing.JButton;
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import warehousebox.db.CRUDRecipients;
 import warehousebox.db.QueryWordsProcessor;
 import warehousebox.db.model.Recipient;
 import warehousebox.panel.menus.ResultLimitSizePreference;
 import warehousebox.panel.menus.recipients.form.RecipientsCreateUpdateDialog;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.List;
 
 /**
  *
@@ -47,16 +44,18 @@ import warehousebox.panel.menus.recipients.form.RecipientsCreateUpdateDialog;
  */
 public class RecipientsLogic {
 
-    private JButton btnAdd, btnSearchQuery, btnLoadMore;
-    private JTextField tfSearch;
-    private RecipientsList recipientsList;
-    private JList listing;
-    private RecipientsCreateUpdateDialog recipientsCreateUpdateDialog;
-    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
     private static int LIMIT, OFFSET;
+    private final JButton btnAdd;
+    private final JButton btnSearchQuery;
+    private final JButton btnLoadMore;
+    private final JTextField tfSearch;
+    private final RecipientsList recipientsList;
+    private final JList listing;
+    private final RecipientsCreateUpdateDialog recipientsCreateUpdateDialog;
+    private final RecipientsImagePanel recipientsImagePanel;
+    private final PopupMenuHandler popupMenuHandler;
+    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
     private String[] searchedWordsImmutableCopy;
-    private RecipientsImagePanel recipientsImagePanel;
-    private PopupMenuHandler popupMenuHandler;
 
     public RecipientsLogic(RecipientsControls rc) {
         btnAdd = rc.getBtnAdd();

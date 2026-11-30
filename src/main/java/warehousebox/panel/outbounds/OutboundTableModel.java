@@ -23,15 +23,16 @@
  */
 package warehousebox.panel.outbounds;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import javax.swing.table.AbstractTableModel;
 import warehousebox.db.model.Item;
 import warehousebox.db.model.Outbound;
 import warehousebox.db.model.QuantityUnit;
 import warehousebox.db.model.Recipient;
+
+import javax.swing.table.AbstractTableModel;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -39,21 +40,21 @@ import warehousebox.db.model.Recipient;
  */
 public class OutboundTableModel extends AbstractTableModel {
 
-    private String[] columnNames
+    private final String[] columnNames
             = {
-                "ID",
-                "Item ID",
-                "Qty",
-                "Unit",
-                "Issuance type",
-                "Recipient",
-                "For",
-                "Date",
-                "Name",
-                "Specification"
-            };
+            "ID",
+            "Item ID",
+            "Qty",
+            "Unit",
+            "Issuance type",
+            "Recipient",
+            "For",
+            "Date",
+            "Name",
+            "Specification"
+    };
 
-    private List<Outbound> outbounds;
+    private final List<Outbound> outbounds;
 
     public OutboundTableModel() {
         outbounds = new ArrayList<>();
@@ -81,18 +82,12 @@ public class OutboundTableModel extends AbstractTableModel {
     @Override
     public Class getColumnClass(int column) {
         return switch (column) {
-            case 1 ->
-                Item.class;
-            case 2 ->
-                BigDecimal.class;
-            case 3 ->
-                QuantityUnit.class;
-            case 5 ->
-                Recipient.class;
-            case 7 ->
-                LocalDate.class;
-            default ->
-                String.class;
+            case 1 -> Item.class;
+            case 2 -> BigDecimal.class;
+            case 3 -> QuantityUnit.class;
+            case 5 -> Recipient.class;
+            case 7 -> LocalDate.class;
+            default -> String.class;
         };
     }
 
@@ -106,28 +101,17 @@ public class OutboundTableModel extends AbstractTableModel {
         Outbound inbound = getOutbound(row);
 
         return switch (column) {
-            case 0 ->
-                inbound.getId();
-            case 1 ->
-                inbound.getItem().getId();
-            case 2 ->
-                inbound.getQuantity();
-            case 3 ->
-                inbound.getItem().getQuantityUnit().getName();
-            case 4 ->
-                getIssuanceTypeDescriptiveValue(inbound.getIssuanceType());
-            case 5 ->
-                inbound.getRecipient().getName();
-            case 6 ->
-                inbound.getNote();
-            case 7 ->
-                inbound.getDate();
-            case 8 ->
-                inbound.getItem().getName();
-            case 9 ->
-                inbound.getItem().getSpecification();
-            default ->
-                null;
+            case 0 -> inbound.getId();
+            case 1 -> inbound.getItem().getId();
+            case 2 -> inbound.getQuantity();
+            case 3 -> inbound.getItem().getQuantityUnit().getName();
+            case 4 -> getIssuanceTypeDescriptiveValue(inbound.getIssuanceType());
+            case 5 -> inbound.getRecipient().getName();
+            case 6 -> inbound.getNote();
+            case 7 -> inbound.getDate();
+            case 8 -> inbound.getItem().getName();
+            case 9 -> inbound.getItem().getSpecification();
+            default -> null;
         };
     }
 
@@ -139,16 +123,11 @@ public class OutboundTableModel extends AbstractTableModel {
      */
     private String getIssuanceTypeDescriptiveValue(short issuanceType) {
         return switch (issuanceType) {
-            case (short) 0 ->
-                "Not set yet";
-            case (short) 1 ->
-                "Consumable";
-            case (short) 2 ->
-                "Returnable";
-            case (short) 3 ->
-                "Scrap";
-            default ->
-                "Unknown";
+            case (short) 0 -> "Not set yet";
+            case (short) 1 -> "Consumable";
+            case (short) 2 -> "Returnable";
+            case (short) 3 -> "Scrap";
+            default -> "Unknown";
         };
     }
 
@@ -157,26 +136,16 @@ public class OutboundTableModel extends AbstractTableModel {
         Outbound outbound = getOutbound(row);
 
         switch (column) {
-            case 0 ->
-                outbound.setId((int) value);
-            case 1 ->
-                outbound.setItem((Item) value); // Item Id
-            case 2 ->
-                outbound.setQuantity((BigDecimal) value);
-            case 3 ->
-                outbound.setItem((Item) value); // Item Quantity unit
-            case 4 ->
-                outbound.setIssuanceType((short) value);
-            case 5 ->
-                outbound.setRecipient((Recipient) value);
-            case 6 ->
-                outbound.setNote((String) value);
-            case 7 ->
-                outbound.setDate((LocalDate) value); // 
-            case 8 ->
-                outbound.setItem((Item) value); // Item Name
-            case 9 ->
-                outbound.setItem((Item) value); // Item Specification
+            case 0 -> outbound.setId((int) value);
+            case 1 -> outbound.setItem((Item) value); // Item Id
+            case 2 -> outbound.setQuantity((BigDecimal) value);
+            case 3 -> outbound.setItem((Item) value); // Item Quantity unit
+            case 4 -> outbound.setIssuanceType((short) value);
+            case 5 -> outbound.setRecipient((Recipient) value);
+            case 6 -> outbound.setNote((String) value);
+            case 7 -> outbound.setDate((LocalDate) value); //
+            case 8 -> outbound.setItem((Item) value); // Item Name
+            case 9 -> outbound.setItem((Item) value); // Item Specification
         }
         fireTableCellUpdated(row, column);
     }

@@ -23,6 +23,10 @@
  */
 package warehousebox.db;
 
+import warehousebox.db.model.Image;
+import warehousebox.db.model.Item;
+import warehousebox.utility.filemanage.ImageFileManager;
+
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -32,9 +36,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import warehousebox.utility.filemanage.ImageFileManager;
-import warehousebox.db.model.Image;
-import warehousebox.db.model.Item;
 
 /**
  *

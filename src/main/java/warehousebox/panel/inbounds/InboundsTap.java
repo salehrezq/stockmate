@@ -23,11 +23,11 @@
  */
 package warehousebox.panel.inbounds;
 
-import java.awt.BorderLayout;
-import javax.swing.JPanel;
-import javax.swing.JSplitPane;
 import warehousebox.db.model.QuantityUnit;
 import warehousebox.utility.singularlisting.ListableItemFormForFilters;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -35,16 +35,16 @@ import warehousebox.utility.singularlisting.ListableItemFormForFilters;
  */
 public class InboundsTap extends JPanel {
 
-    private JSplitPane splitRightAndLeftPanes;
-    private JSplitPane splitSearchAndItemsListPane;
-    private JPanel panelGatherLeft,
-            panelGatherRight,
-            panelInboundsList;
-    private ItemsSearchPane inboundsSearchPane;
-    private ItemsSearchLogic inboundsSearchLogic;
-    private InboundsList inboundsList;
-    private ItemImage itemImage;
-    private RowAttributesDisplay rowAttributesDisplay;
+    private final JSplitPane splitRightAndLeftPanes;
+    private final JSplitPane splitSearchAndItemsListPane;
+    private final JPanel panelGatherLeft;
+    private final JPanel panelGatherRight;
+    private final JPanel panelInboundsList;
+    private final ItemsSearchPane inboundsSearchPane;
+    private final ItemsSearchLogic inboundsSearchLogic;
+    private final InboundsList inboundsList;
+    private final ItemImage itemImage;
+    private final RowAttributesDisplay rowAttributesDisplay;
 
     public InboundsTap() {
 

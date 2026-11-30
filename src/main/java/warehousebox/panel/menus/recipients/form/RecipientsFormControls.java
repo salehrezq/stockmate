@@ -23,16 +23,12 @@
  */
 package warehousebox.panel.menus.recipients.form;
 
-import java.awt.Adjustable;
-import javax.swing.Box;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
 import net.miginfocom.swing.MigLayout;
 import warehousebox.db.model.Recipient;
 import warehousebox.utility.scrollbarthin.ScrollBarThin;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -40,14 +36,17 @@ import warehousebox.utility.scrollbarthin.ScrollBarThin;
  */
 public class RecipientsFormControls {
 
-    private JPanel container;
-    private JLabel lbName;
-    private JTextField tfName;
-    private RecipientsBrowsedImagePanel recipientsBrowsedImagePanel;
-    private JButton btnBrowse, btnSubmit;
-    private JLabel btnRemove;
-    private ImageIcon imageIconRemoveNormal, imageIconRemoveHover, imageIconRemovePress;
-    private ScrollBarThin scrollBarThinTfName;
+    private final JPanel container;
+    private final JLabel lbName;
+    private final JTextField tfName;
+    private final RecipientsBrowsedImagePanel recipientsBrowsedImagePanel;
+    private final JButton btnBrowse;
+    private final JButton btnSubmit;
+    private final JLabel btnRemove;
+    private final ImageIcon imageIconRemoveNormal;
+    private final ImageIcon imageIconRemoveHover;
+    private final ImageIcon imageIconRemovePress;
+    private final ScrollBarThin scrollBarThinTfName;
     private Recipient recipient;
 
     public RecipientsFormControls() {
@@ -114,12 +113,12 @@ public class RecipientsFormControls {
         return btnSubmit;
     }
 
-    public void setRecipient(Recipient recipient) {
-        this.recipient = recipient;
-    }
-
     public Recipient getRecipient() {
         return recipient;
+    }
+
+    public void setRecipient(Recipient recipient) {
+        this.recipient = recipient;
     }
 
 }

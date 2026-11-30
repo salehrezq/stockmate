@@ -23,18 +23,14 @@
  */
 package warehousebox.utility.horizontalspinner;
 
-import java.awt.BorderLayout;
-import java.awt.Component;
-import javax.swing.JButton;
-import javax.swing.JComponent;
-import javax.swing.SwingConstants;
-import javax.swing.UIManager;
+import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.CompoundBorder;
 import javax.swing.plaf.ComponentUI;
 import javax.swing.plaf.UIResource;
 import javax.swing.plaf.basic.BasicArrowButton;
 import javax.swing.plaf.basic.BasicSpinnerUI;
+import java.awt.*;
 
 /**
  *

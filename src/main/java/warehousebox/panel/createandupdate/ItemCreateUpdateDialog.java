@@ -23,15 +23,14 @@
  */
 package warehousebox.panel.createandupdate;
 
-import java.awt.Dimension;
-import java.awt.Frame;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import javax.swing.JDialog;
-import javax.swing.JOptionPane;
 import warehousebox.db.model.Item;
 import warehousebox.db.model.QuantityUnit;
 import warehousebox.panel.items.ItemCRUDListener;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 /**
  *
@@ -39,9 +38,9 @@ import warehousebox.panel.items.ItemCRUDListener;
  */
 public class ItemCreateUpdateDialog extends JDialog implements ItemCRUDListener {
 
-    private ItemForm itemForm;
-    private FormManagement formManagement;
-    private ItemFormTextFields itemFormTextFields;
+    private final ItemForm itemForm;
+    private final FormManagement formManagement;
+    private final ItemFormTextFields itemFormTextFields;
 
     public ItemCreateUpdateDialog(Frame owner, String title, boolean modal) {
         super(owner, title, modal);

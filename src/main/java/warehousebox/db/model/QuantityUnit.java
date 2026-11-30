@@ -23,9 +23,10 @@
  */
 package warehousebox.db.model;
 
+import warehousebox.utility.singularlisting.Listable;
+
 import java.util.HashMap;
 import java.util.Map;
-import warehousebox.utility.singularlisting.Listable;
 
 /**
  *
@@ -33,11 +34,11 @@ import warehousebox.utility.singularlisting.Listable;
  */
 public class QuantityUnit implements Listable {
 
-    private int id;
-    private String name;
     private final String strLabel = "Quantity unit";
     private final String dbEntityName = "quantity_unit";
     private final String dbAttributeName = "name";
+    private int id;
+    private String name;
     private Map consumer;
 
     @Override
@@ -80,20 +81,6 @@ public class QuantityUnit implements Listable {
         return new QuantityUnit();
     }
 
-    public class Consumer {
-
-        public static final String table = "items";
-        public static final String column = "unit_id";
-
-        public static String getTable() {
-            return table;
-        }
-
-        public static String getColumn() {
-            return column;
-        }
-    }
-
     /**
      * Map that has information about the database relation/table that make use
      * of this relation model.That table has this model's id as foreign key.
@@ -109,6 +96,20 @@ public class QuantityUnit implements Listable {
             consumer.put("table", "items");
             consumer.put("column", "unit_id");
             return consumer;
+        }
+    }
+
+    public class Consumer {
+
+        public static final String table = "items";
+        public static final String column = "unit_id";
+
+        public static String getTable() {
+            return table;
+        }
+
+        public static String getColumn() {
+            return column;
         }
     }
 

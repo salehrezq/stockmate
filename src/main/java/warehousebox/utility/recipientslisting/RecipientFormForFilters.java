@@ -23,10 +23,19 @@
  */
 package warehousebox.utility.recipientslisting;
 
-import java.awt.Adjustable;
-import java.awt.BorderLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
+import warehousebox.db.CRUDRecipients;
+import warehousebox.db.QueryWordsProcessor;
+import warehousebox.db.model.Recipient;
+import warehousebox.panel.menus.ResultLimitSizePreference;
+import warehousebox.panel.menus.recipients.RecipientsImagePanel;
+import warehousebox.utility.scrollbarthin.ScrollBarThin;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -34,25 +43,6 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.prefs.Preferences;
-import javax.swing.Box;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
-import warehousebox.utility.scrollbarthin.ScrollBarThin;
-import warehousebox.db.CRUDRecipients;
-import warehousebox.db.QueryWordsProcessor;
-import warehousebox.db.model.Recipient;
-import warehousebox.panel.menus.ResultLimitSizePreference;
-import warehousebox.panel.menus.recipients.RecipientsImagePanel;
 
 /**
  *
@@ -60,22 +50,27 @@ import warehousebox.panel.menus.recipients.RecipientsImagePanel;
  */
 public class RecipientFormForFilters extends JPanel {
 
-    private JPanel container, panelSearch, panelControls, panelList;
-    private JLabel label;
-    private JTextField tfSearch;
-    private ScrollBarThin scrollBarThinTfSearch;
-    private JButton btnSearch, btnLoadMore, btnOK;
-    private ListOfRecipients listOfListable;
-    private JList listing;
-    private RecipientsImagePanel recipientsImagePanel;
-    // private ActionListener btnListener;
-    private RecipientFormForFilters thisListableItemManageClass;
-    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
     private static int LIMIT,
             OFFSET;
+    private final JPanel container;
+    private final JPanel panelSearch;
+    private final JPanel panelControls;
+    private final JPanel panelList;
+    private final JLabel label;
+    private final JTextField tfSearch;
+    private final ScrollBarThin scrollBarThinTfSearch;
+    private final JButton btnSearch;
+    private final JButton btnLoadMore;
+    private final JButton btnOK;
+    private final ListOfRecipients listOfListable;
+    private final JList listing;
+    private final RecipientsImagePanel recipientsImagePanel;
+    // private ActionListener btnListener;
+    private final RecipientFormForFilters thisListableItemManageClass;
+    private final ArrayList<RecipientFormForFiltersListener> listableItemFormForFiltersListeners;
+    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
     private String[] searchedWordsImmutableCopy;
     private JDialog dialoge;
-    private ArrayList<RecipientFormForFiltersListener> listableItemFormForFiltersListeners;
     private Preferences prefs;
     private String prefsOK_key;
 
@@ -281,11 +276,7 @@ public class RecipientFormForFilters extends JPanel {
             JList list = (JList) event.getSource();
             if (!event.getValueIsAdjusting()) {
                 Recipient listable = (Recipient) list.getSelectedValue();
-                if (listable != null) {
-                    btnOK.setEnabled(true);
-                } else {
-                    btnOK.setEnabled(false);
-                }
+                btnOK.setEnabled(listable != null);
             }
         }
     }

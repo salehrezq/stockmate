@@ -31,5 +31,5 @@ import warehousebox.db.model.RecipientImage;
  */
 public interface ImageSelectedListener {
 
-    public void imageSelected(RecipientImage recipientImage);
+    void imageSelected(RecipientImage recipientImage);
 }

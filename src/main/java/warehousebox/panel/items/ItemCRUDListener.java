@@ -31,7 +31,7 @@ import warehousebox.db.model.Item;
  */
 public interface ItemCRUDListener {
 
-    public void created(Item createdItem);
+    void created(Item createdItem);
 
-    public void updated(Item updatedItem);
+    void updated(Item updatedItem);
 }

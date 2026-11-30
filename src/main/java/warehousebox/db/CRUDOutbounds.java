@@ -23,20 +23,17 @@
  */
 package warehousebox.db;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import warehousebox.db.model.Item;
 import warehousebox.db.model.Outbound;
 import warehousebox.db.model.QuantityUnit;
 import warehousebox.db.model.Recipient;
 import warehousebox.panel.outbounds.SearchFilters;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *

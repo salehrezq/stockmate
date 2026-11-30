@@ -23,45 +23,26 @@
  */
 package warehousebox.panel.inbounds;
 
-import warehousebox.panel.items.RowIdSelectionListener;
-import java.awt.BorderLayout;
-import java.awt.Font;
-import java.awt.Point;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import javax.swing.AbstractAction;
-import javax.swing.Action;
-import javax.swing.ActionMap;
-import javax.swing.DefaultListSelectionModel;
-import javax.swing.InputMap;
-import javax.swing.JButton;
-import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JPopupMenu;
-import javax.swing.JScrollPane;
-import javax.swing.JSeparator;
-import javax.swing.JTable;
-import javax.swing.KeyStroke;
-import javax.swing.SwingUtilities;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
-import javax.swing.event.PopupMenuEvent;
-import javax.swing.event.PopupMenuListener;
 import warehousebox.db.CRUDInbounds;
 import warehousebox.db.model.Inbound;
 import warehousebox.db.model.Item;
 import warehousebox.db.model.QuantityUnit;
+import warehousebox.panel.items.RowIdSelectionListener;
 import warehousebox.panel.menus.ListableUpdateListener;
 import warehousebox.panel.menus.ResultLimitSizePreference;
 import warehousebox.utility.singularlisting.Listable;
 import warehousebox.utility.singularlisting.ListableConsumer;
+
+import javax.swing.*;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.event.PopupMenuEvent;
+import javax.swing.event.PopupMenuListener;
+import java.awt.*;
+import java.awt.event.*;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -74,23 +55,29 @@ public class InboundsList extends JPanel
         ItemsSearchListener,
         ListableUpdateListener {
 
-    private InboundTableModel model;
-    private JTable table;
-    private JScrollPane scrollTable;
-    private Integer selectedModelRow;
-    private ArrayList<RowIdSelectionListener> rowIdSelectionListeners;
-    private List<InboundDeleteListener> inboundDeleteListeners;
-    private Listable listableImplementation;
     private final JPopupMenu popupMenu;
     private final JMenuItem menuInboundEdit,
             menuInboundDelete;
-    private JButton btnLoadMore;
+    private final InboundTableModel model;
+    private final JTable table;
+    private final JScrollPane scrollTable;
+    private final ArrayList<RowIdSelectionListener> rowIdSelectionListeners;
+    private final List<InboundDeleteListener> inboundDeleteListeners;
+    private final JButton btnLoadMore;
+    private final InboundDialog inboundEditDialog;
+    Action actionPopupMenu = new AbstractAction() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            // empty action
+        }
+    };
+    private Integer selectedModelRow;
+    private Listable listableImplementation;
     private int searchResultTotalRowsCount,
             incrementedReturnedRowsCount,
             rowIndex,
             tableRow;
     private RowAttributesDisplay rowAttributesDisplay;
-    private InboundDialog inboundEditDialog;
     private Point mousePoint;
 
     public InboundsList() {
@@ -149,13 +136,6 @@ public class InboundsList extends JPanel
         btnLoadMore.setEnabled(false);
         add(btnLoadMore, BorderLayout.PAGE_END);
     }
-
-    Action actionPopupMenu = new AbstractAction() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            // empty action
-        }
-    };
 
     @Override
     public void setListableImpl(Listable listable) {

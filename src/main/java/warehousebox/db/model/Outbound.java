@@ -33,11 +33,11 @@ import java.time.LocalDate;
  */
 public class Outbound {
 
+    protected short issuanceType;
     private int id;
     private Item item;
     private BigDecimal quantity;
     private Recipient recipient;
-    protected short issuanceType;
     private String note;
     private LocalDate date;
 

@@ -23,22 +23,19 @@
  */
 package warehousebox.panel.menus;
 
-import java.awt.Image;
+import warehousebox.db.model.QuantityUnit;
+import warehousebox.db.model.Source;
+import warehousebox.panel.createandupdate.FormManagement;
 import warehousebox.panel.createandupdate.ItemCreateUpdateDialog;
+import warehousebox.panel.menus.recipients.RecipientsMenuDialog;
+import warehousebox.utility.singularlisting.Listable;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import javax.swing.ImageIcon;
-import javax.swing.JFrame;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
-import javax.swing.JMenuItem;
-import warehousebox.db.model.QuantityUnit;
-import warehousebox.db.model.Source;
-import warehousebox.panel.createandupdate.FormManagement;
-import warehousebox.panel.menus.recipients.RecipientsMenuDialog;
-import warehousebox.utility.singularlisting.Listable;
 
 /**
  *
@@ -46,21 +43,26 @@ import warehousebox.utility.singularlisting.Listable;
  */
 public class Menu {
 
-    private JMenuBar menubar;
-    private JMenu menuFile, menuSettings, menuAbout;
-    private JMenuItem menuCreateItem, menuItemMangeQuantityUnit,
-            menuItemMangeSources,
-            menuItemManageRecipients,
-            menuItemSearchResultSize;
+    private final JMenuBar menubar;
+    private final JMenu menuFile;
+    private final JMenu menuSettings;
+    private final JMenu menuAbout;
+    private final JMenuItem menuCreateItem;
+    private final JMenuItem menuItemMangeQuantityUnit;
+    private final JMenuItem menuItemMangeSources;
+    private final JMenuItem menuItemManageRecipients;
+    private final JMenuItem menuItemSearchResultSize;
+    private final ListableItemManage manageQuantityUnitDialog;
+    private final ListableItemManage manageSourceDialog;
+    private final RecipientsMenuDialog recipientsDialog;
+    private final ItemCreateUpdateDialog createItemDialog;
+    private final ResultLimitSizePreference resultSizeDialog;
+    private final MenuItemsListener menuItemsListener;
+    private final ImageIcon imageIconAboutNormal;
+    private final ImageIcon imageIconAboutHover;
+    private final ImageIcon imageIconAboutPress;
     private JFrame target;
-    private ListableItemManage manageQuantityUnitDialog,
-            manageSourceDialog;
-    private RecipientsMenuDialog recipientsDialog;
-    private ItemCreateUpdateDialog createItemDialog;
-    private ResultLimitSizePreference resultSizeDialog;
-    private MenuItemsListener menuItemsListener;
     private About about;
-    private ImageIcon imageIconAboutNormal, imageIconAboutHover, imageIconAboutPress;
 
     public Menu() {
         menubar = new JMenuBar();

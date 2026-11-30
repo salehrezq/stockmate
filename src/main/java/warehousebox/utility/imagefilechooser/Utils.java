@@ -23,8 +23,8 @@
  */
 package warehousebox.utility.imagefilechooser;
 
+import javax.swing.*;
 import java.io.File;
-import javax.swing.ImageIcon;
 
 /**
  *

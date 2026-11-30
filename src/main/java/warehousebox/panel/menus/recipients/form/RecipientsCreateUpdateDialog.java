@@ -23,12 +23,12 @@
  */
 package warehousebox.panel.menus.recipients.form;
 
-import java.awt.Dimension;
-import java.awt.Frame;
+import warehousebox.db.model.Recipient;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import javax.swing.JDialog;
-import warehousebox.db.model.Recipient;
 
 /**
  *
@@ -36,8 +36,8 @@ import warehousebox.db.model.Recipient;
  */
 public class RecipientsCreateUpdateDialog extends JDialog implements RecipientCRUDListener {
 
-    private RecipientsFormControls recipientsFormControls;
-    private RecipientsFormLogic recipientsFormLogic;
+    private final RecipientsFormControls recipientsFormControls;
+    private final RecipientsFormLogic recipientsFormLogic;
 
     public RecipientsCreateUpdateDialog(Frame owner, String title, boolean modal) {
         super(owner, title, modal);

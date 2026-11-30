@@ -23,13 +23,14 @@
  */
 package warehousebox.panel.menus;
 
+import warehousebox.db.CRUDListable;
+import warehousebox.utility.singularlisting.Listable;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import warehousebox.db.CRUDListable;
-import warehousebox.utility.singularlisting.Listable;
 
 /**
  *
@@ -37,13 +38,13 @@ import warehousebox.utility.singularlisting.Listable;
  */
 public class ListableItemEditDialog extends JDialog {
 
-    private JTextField tfListableText;
-    private JButton btnEditSave;
-    private JButton btnCancel;
-    private BtnHandler btnHandler;
+    private static ArrayList<ListableUpdateListener> listableUpdateListeners;
+    private final JTextField tfListableText;
+    private final JButton btnEditSave;
+    private final JButton btnCancel;
+    private final BtnHandler btnHandler;
     private String oldText;
     private Listable listable;
-    private static ArrayList<ListableUpdateListener> listableUpdateListeners;
 
     public ListableItemEditDialog(JFrame owner, String title, boolean modal) {
         super(owner, title, modal);

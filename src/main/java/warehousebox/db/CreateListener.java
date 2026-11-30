@@ -29,5 +29,5 @@ package warehousebox.db;
  */
 public interface CreateListener {
 
-    public void created();
+    void created();
 }

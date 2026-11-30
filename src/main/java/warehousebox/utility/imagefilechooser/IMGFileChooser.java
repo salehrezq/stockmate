@@ -23,7 +23,11 @@
  */
 package warehousebox.utility.imagefilechooser;
 
-import java.awt.Component;
+import warehousebox.db.model.Image;
+
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
@@ -38,10 +42,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
-import javax.imageio.ImageIO;
-import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
-import warehousebox.db.model.Image;
 
 /**
  *
@@ -51,17 +51,17 @@ public class IMGFileChooser implements
         ActionListener,
         ImageRemovedListener {
 
+    private static final String LAST_USED_FOLDER = "lastusedfolder";
+    private static final int maxSelectedFiles = 5;
+    private final java.util.List<ImagesSelectedListener> imagesSelectedListeners;
+    private final List<FilesSelectionLimitListener> filesSelectionLimitListeners;
+    private final List<File> filesChosenByUser;
     private Component parent;
     private JFileChooser fileChooser;
     private Preferences prefs;
-    private static final String LAST_USED_FOLDER = "lastusedfolder";
-    private java.util.List<ImagesSelectedListener> imagesSelectedListeners;
-    private List<FilesSelectionLimitListener> filesSelectionLimitListeners;
-    private static int maxSelectedFiles = 5;
     private File[] limitedFilesSelection;
     private int incrementedFilesSelecionLength, previousIncrementedFilesSelecionLength;
     private List<Image> imagesSelectedByUser;
-    private List<File> filesChosenByUser;
 
     public IMGFileChooser() {
         imagesSelectedByUser = new ArrayList<>();
@@ -219,8 +219,8 @@ public class IMGFileChooser implements
                             Image image = imagesSelectedByUser.get(i);
                             imagesSelectedByUser.get(i).setPosition(
                                     (image.getPosition() > removedImageOrder)
-                                    ? image.getPosition() - 1
-                                    : image.getPosition());
+                                            ? image.getPosition() - 1
+                                            : image.getPosition());
                         }
                     }
                 }

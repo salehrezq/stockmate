@@ -23,11 +23,12 @@
  */
 package warehousebox.panel.outbounds;
 
+import warehousebox.db.model.Recipient;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.Set;
-import warehousebox.db.model.Recipient;
 
 /**
  *
@@ -73,6 +74,26 @@ public class SearchFilters {
         this.enableDateRangeFilter = searchFilters.enableDateRangeFilter;
         this.dateRangeStart = searchFilters.dateRangeStart;
         this.dateRangeEnd = searchFilters.dateRangeEnd;
+    }
+
+    protected static String trimExtraSpaces(String text) {
+        return text.trim().replaceAll("\\s+", " ");
+    }
+
+    protected static String[] getUniqueArrayOfWords(String[] words) {
+        ArrayList<String> uniqueWords = new ArrayList<>();
+        Set<String> set = new LinkedHashSet<>();
+
+        for (String word : words) {
+            if (set.add(word)) {
+                uniqueWords.add(word);
+            }
+        }
+        return uniqueWords.toArray(String[]::new);
+    }
+
+    protected static String[] getArrayOfWords(String text) {
+        return getUniqueArrayOfWords(trimExtraSpaces(text).toLowerCase().split("\\W+"));
     }
 
     public String[] getSearchQuery() {
@@ -151,12 +172,12 @@ public class SearchFilters {
         return !(recipient == null || recipient.getId() < 1);
     }
 
-    protected void setRecipient(Recipient recipient) {
-        this.recipient = recipient;
-    }
-
     public Recipient getRecipient() {
         return recipient;
+    }
+
+    protected void setRecipient(Recipient recipient) {
+        this.recipient = recipient;
     }
 
     public boolean isEnabledDateRangeFilter() {
@@ -181,25 +202,5 @@ public class SearchFilters {
 
     public void setDateRangeEnd(LocalDate dateRangeEnd) {
         this.dateRangeEnd = dateRangeEnd;
-    }
-
-    protected static String trimExtraSpaces(String text) {
-        return text.trim().replaceAll("\\s+", " ");
-    }
-
-    protected static String[] getUniqueArrayOfWords(String[] words) {
-        ArrayList<String> uniqueWords = new ArrayList<>();
-        Set<String> set = new LinkedHashSet<>();
-
-        for (String word : words) {
-            if (set.add(word)) {
-                uniqueWords.add(word);
-            }
-        }
-        return uniqueWords.toArray(String[]::new);
-    }
-
-    protected static String[] getArrayOfWords(String text) {
-        return getUniqueArrayOfWords(trimExtraSpaces(text).toLowerCase().split("\\W+"));
     }
 }

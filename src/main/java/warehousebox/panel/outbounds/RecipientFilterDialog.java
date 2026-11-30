@@ -23,11 +23,11 @@
  */
 package warehousebox.panel.outbounds;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.util.prefs.Preferences;
-import javax.swing.JDialog;
 import warehousebox.utility.recipientslisting.RecipientFormForFilters;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.prefs.Preferences;
 
 /**
  *
@@ -35,7 +35,7 @@ import warehousebox.utility.recipientslisting.RecipientFormForFilters;
  */
 public class RecipientFilterDialog extends JDialog {
 
-    private RecipientFormForFilters listableItemFormForFilters;
+    private final RecipientFormForFilters listableItemFormForFilters;
 
     public RecipientFilterDialog() {
         setLayout(new BorderLayout());

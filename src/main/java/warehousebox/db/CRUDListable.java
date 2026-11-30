@@ -23,6 +23,9 @@
  */
 package warehousebox.db;
 
+import warehousebox.db.model.Recipient;
+import warehousebox.utility.singularlisting.Listable;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -31,8 +34,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import warehousebox.db.model.Recipient;
-import warehousebox.utility.singularlisting.Listable;
 
 /**
  *
@@ -158,8 +159,7 @@ public class CRUDListable {
     public static int searchResultRowsCount(Listable listableImplementation, String[] searchedWords) {
         int searchResultRowsCount = 0;
         String sql = "SELECT COUNT(id) AS search_result_rows_count"
-                + " FROM " + "" + listableImplementation.getDBEntityName() + ""
-                + formulateSearchFilters(listableImplementation, searchedWords);
+                + " FROM " + listableImplementation.getDBEntityName() + formulateSearchFilters(listableImplementation, searchedWords);
 
         try (Connection con = Connect.getConnection()) {
             PreparedStatement p;
@@ -180,9 +180,8 @@ public class CRUDListable {
     public static List<Listable> search(Listable listableImplementation, String[] query, int LIMIT, int OFFSET) {
         List<Listable> listables = new ArrayList<>();
         String sql = "SELECT *"
-                + " FROM " + "" + listableImplementation.getDBEntityName() + ""
-                + formulateSearchFilters(listableImplementation, query)
-                + " ORDER BY " + "" + listableImplementation.getDBAttributeName() + "" + " ASC"
+                + " FROM " + listableImplementation.getDBEntityName() + formulateSearchFilters(listableImplementation, query)
+                + " ORDER BY " + listableImplementation.getDBAttributeName() + " ASC"
                 + " OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
 
         try (Connection con = Connect.getConnection()) {
@@ -242,8 +241,7 @@ public class CRUDListable {
 
     public static boolean update(Listable listable) {
         int update = 0;
-        String sql = "UPDATE " + "" + listable.getDBEntityName() + ""
-                + " SET " + "" + listable.getDBAttributeName() + "" + " = ?"
+        String sql = "UPDATE " + listable.getDBEntityName() + " SET " + listable.getDBAttributeName() + " = ?"
                 + " WHERE id = ?";
 
         try (Connection con = Connect.getConnection()) {
@@ -259,8 +257,7 @@ public class CRUDListable {
 
     public static boolean isListableInUse(Listable listableImplementation) {
         boolean isUsed = false;
-        String sql = "SELECT id FROM " + "" + listableImplementation.getConsumer().get("table") + ""
-                + " WHERE " + "" + listableImplementation.getConsumer().get("column") + " = ?"
+        String sql = "SELECT id FROM " + listableImplementation.getConsumer().get("table") + " WHERE " + listableImplementation.getConsumer().get("column") + " = ?"
                 + " FETCH FIRST 1 ROW ONLY";
 
         try (Connection con = Connect.getConnection()) {
@@ -280,8 +277,7 @@ public class CRUDListable {
 
     public static boolean delete(Listable listableImplementation) {
         int delete = 0;
-        String sql = "DELETE FROM " + "" + listableImplementation.getDBEntityName() + ""
-                + " WHERE id = ?";
+        String sql = "DELETE FROM " + listableImplementation.getDBEntityName() + " WHERE id = ?";
 
         try (Connection con = Connect.getConnection()) {
             PreparedStatement p = con.prepareStatement(sql);

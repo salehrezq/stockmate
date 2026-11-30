@@ -23,17 +23,15 @@
  */
 package warehousebox.panel.createandupdate;
 
-import java.awt.Adjustable;
+import net.miginfocom.swing.MigLayout;
+import warehousebox.db.model.QuantityUnit;
+import warehousebox.utility.scrollbarthin.ScrollBarThin;
+import warehousebox.utility.singularlisting.ListableItemForm;
+
+import javax.swing.*;
+import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
-import javax.swing.Box;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import net.miginfocom.swing.MigLayout;
-import warehousebox.utility.scrollbarthin.ScrollBarThin;
-import warehousebox.db.model.QuantityUnit;
-import warehousebox.utility.singularlisting.ListableItemForm;
 
 /**
  *
@@ -41,11 +39,14 @@ import warehousebox.utility.singularlisting.ListableItemForm;
  */
 public class ItemFormTextFields extends JPanel implements Collectable {
 
-    private JTextField tfName, tfSpecs;
-    private ScrollBarThin scrollBarThinTfName, scrollBarThinTfSpecs;
-    private JLabel lbName, lbSpecs;
-    private ListableItemForm itemFormQuantityUnit;
-    private Map data;
+    private final JTextField tfName;
+    private final JTextField tfSpecs;
+    private final ScrollBarThin scrollBarThinTfName;
+    private final ScrollBarThin scrollBarThinTfSpecs;
+    private final JLabel lbName;
+    private final JLabel lbSpecs;
+    private final ListableItemForm itemFormQuantityUnit;
+    private final Map data;
     private int itemIdForUpdate;
 
     public ItemFormTextFields() {
@@ -85,14 +86,6 @@ public class ItemFormTextFields extends JPanel implements Collectable {
         this.itemIdForUpdate = itemId;
     }
 
-    public void setTfName(String itemName) {
-        tfName.setText(itemName);
-    }
-
-    public void setTfSpecs(String itemSpecs) {
-        tfSpecs.setText(itemSpecs);
-    }
-
     public void setSelectedUnit(QuantityUnit quantityUnit) {
         itemFormQuantityUnit.setPreviewSelected(quantityUnit);
     }
@@ -105,8 +98,16 @@ public class ItemFormTextFields extends JPanel implements Collectable {
         return tfName;
     }
 
+    public void setTfName(String itemName) {
+        tfName.setText(itemName);
+    }
+
     protected JTextField getTfSpecs() {
         return tfSpecs;
+    }
+
+    public void setTfSpecs(String itemSpecs) {
+        tfSpecs.setText(itemSpecs);
     }
 
     @Override

@@ -31,9 +31,9 @@ import warehousebox.db.model.Recipient;
  */
 public interface RecipientCRUDListener {
 
-    public void created(Recipient recipient);
+    void created(Recipient recipient);
 
-    public void updated(Recipient recipient);
+    void updated(Recipient recipient);
 
-    public void noCRUD();
+    void noCRUD();
 }

@@ -23,14 +23,8 @@
  */
 package warehousebox.utility.singularlisting;
 
-import warehousebox.utility.singularlisting.Listable;
-import java.awt.Component;
-import java.awt.Dimension;
-import javax.swing.DefaultListCellRenderer;
-import javax.swing.DefaultListModel;
-import javax.swing.JList;
-import javax.swing.JScrollPane;
-import javax.swing.ListSelectionModel;
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -38,9 +32,9 @@ import javax.swing.ListSelectionModel;
  */
 public class ListOfListable {
 
-    private JList list;
-    private DefaultListModel listModel;
-    private JScrollPane scrollPane;
+    private final JList list;
+    private final DefaultListModel listModel;
+    private final JScrollPane scrollPane;
 
     public ListOfListable() {
         list = new JList();
@@ -92,18 +86,17 @@ public class ListOfListable {
 
         @Override
         public Component getListCellRendererComponent(JList<?> list,
-                Object item,
-                int index,
-                boolean isSelected,
-                boolean cellHasFocus) {
+                                                      Object item,
+                                                      int index,
+                                                      boolean isSelected,
+                                                      boolean cellHasFocus) {
 
             super.getListCellRendererComponent(list,
                     item,
                     index,
                     isSelected,
                     cellHasFocus);
-            if (item != null && (item instanceof Listable)) {
-                Listable listable = (Listable) item;
+            if (item != null && (item instanceof Listable listable)) {
                 setText(listable.getName());
             }
             return this;

@@ -23,10 +23,11 @@
  */
 package warehousebox.db.model;
 
-import java.awt.image.BufferedImage;
-import java.io.File;
 import warehousebox.db.CRUDRecipientsImages;
 import warehousebox.utility.filemanage.ImageFileManager;
+
+import java.awt.image.BufferedImage;
+import java.io.File;
 
 /**
  *

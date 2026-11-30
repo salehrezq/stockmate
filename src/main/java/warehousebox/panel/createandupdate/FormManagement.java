@@ -23,21 +23,20 @@
  */
 package warehousebox.panel.createandupdate;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-import javax.swing.JButton;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import warehousebox.utility.filemanage.ImageFileManager;
 import warehousebox.db.CRUDImages;
 import warehousebox.db.CRUDItems;
 import warehousebox.db.model.Image;
 import warehousebox.db.model.Item;
 import warehousebox.db.model.QuantityUnit;
 import warehousebox.panel.items.ItemCRUDListener;
+import warehousebox.utility.filemanage.ImageFileManager;
+
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -45,13 +44,15 @@ import warehousebox.panel.items.ItemCRUDListener;
  */
 public class FormManagement extends JPanel {
 
-    private JButton btnNext, btnPrevious, btnSubmit;
-    private ArrayList<Navigatable> navigatables;
-    private NavigateButtonsListener navigateButtonsListener;
+    private final JButton btnNext;
+    private final JButton btnPrevious;
+    private final JButton btnSubmit;
+    private final ArrayList<Navigatable> navigatables;
+    private final NavigateButtonsListener navigateButtonsListener;
+    private final ArrayList<Collectable> collectables;
+    private final List<ItemCRUDListener> itemCRUDListeners;
     private int formLastStep;
     private int navigateTracker;
-    private ArrayList<Collectable> collectables;
-    private List<ItemCRUDListener> itemCRUDListeners;
     private ItemForm itemForm;
 
     public FormManagement(ArrayList<Collectable> collectables) {

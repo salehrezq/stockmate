@@ -23,7 +23,7 @@
  */
 package warehousebox.panel.createandupdate;
 
-import javax.swing.JPanel;
+import javax.swing.*;
 
 /**
  *

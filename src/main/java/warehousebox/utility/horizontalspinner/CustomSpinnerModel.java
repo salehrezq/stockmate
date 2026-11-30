@@ -23,9 +23,9 @@
  */
 package warehousebox.utility.horizontalspinner;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.AbstractSpinnerModel;
 
 /**
  *
@@ -33,17 +33,15 @@ import javax.swing.AbstractSpinnerModel;
  */
 public class CustomSpinnerModel extends AbstractSpinnerModel {
 
-    private int value;
-    private int minimum;
-    private int maximum;
-    private int stepSize;
-
+    private final int value;
+    private final int minimum;
+    private final int maximum;
+    private final int stepSize;
+    private final List<Renderer> spinnerList;
     private int listIndex;
 
-    private List<Renderer> spinnerList;
-
     public CustomSpinnerModel(int value, int minimum, int maximum,
-            int stepSize) throws IllegalArgumentException {
+                              int stepSize) throws IllegalArgumentException {
         if (!((minimum <= value) && (value <= maximum))) {
             throw new IllegalArgumentException(
                     "(minimum <= value <= maximum) is false");

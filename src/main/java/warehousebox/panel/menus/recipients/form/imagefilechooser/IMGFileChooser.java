@@ -23,7 +23,11 @@
  */
 package warehousebox.panel.menus.recipients.form.imagefilechooser;
 
-import java.awt.Component;
+import warehousebox.db.model.RecipientImage;
+
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
@@ -34,9 +38,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
-import javax.imageio.ImageIO;
-import javax.swing.JFileChooser;
-import warehousebox.db.model.RecipientImage;
 
 /**
  *
@@ -44,11 +45,11 @@ import warehousebox.db.model.RecipientImage;
  */
 public class IMGFileChooser implements ActionListener {
 
+    private static final String LAST_USED_FOLDER = "lastusedfolder";
+    private final List<ImageSelectedListener> imageSelectedListeners;
     private JFileChooser fileChooser;
     private Preferences prefs;
-    private static final String LAST_USED_FOLDER = "lastusedfolder";
     private Component parent;
-    private List<ImageSelectedListener> imageSelectedListeners;
 
     public IMGFileChooser() {
         imageSelectedListeners = new ArrayList<>();

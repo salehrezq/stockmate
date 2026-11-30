@@ -24,13 +24,9 @@
 package warehousebox.panel.inbounds;
 
 import warehousebox.utility.scrollbarthin.ScrollBarThin;
-import java.awt.Adjustable;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import javax.swing.Box;
-import javax.swing.JPanel;
-import javax.swing.JSplitPane;
-import javax.swing.JTextField;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -38,15 +34,15 @@ import javax.swing.JTextField;
  */
 public class RowAttributesDisplay {
 
-    private JPanel container;
-    private JTextField tfItemName,
-            tfItemSpecifications,
-            tfItemSource;
-    private ScrollBarThin scrollBarTfName,
-            scrollBarTfSpecifications,
-            scrollBarTfSource;
-    private JSplitPane splitpane;
     private final Color colorTextField = new Color(84, 84, 84);
+    private final JPanel container;
+    private final JTextField tfItemName;
+    private final JTextField tfItemSpecifications;
+    private final JTextField tfItemSource;
+    private final ScrollBarThin scrollBarTfName;
+    private final ScrollBarThin scrollBarTfSpecifications;
+    private final ScrollBarThin scrollBarTfSource;
+    private final JSplitPane splitpane;
 
     public RowAttributesDisplay() {
         tfItemName = new JTextField();

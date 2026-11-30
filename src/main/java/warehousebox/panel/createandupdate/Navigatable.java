@@ -29,9 +29,9 @@ package warehousebox.panel.createandupdate;
  */
 public interface Navigatable {
 
-    public void first();
+    void first();
 
-    public void next();
+    void next();
 
-    public void previous();
+    void previous();
 }

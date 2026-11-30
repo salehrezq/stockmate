@@ -23,8 +23,9 @@
  */
 package warehousebox.panel.items;
 
-import java.util.List;
 import warehousebox.db.model.ItemMeta;
+
+import java.util.List;
 
 /**
  *
@@ -32,10 +33,10 @@ import warehousebox.db.model.ItemMeta;
  */
 public interface ItemsSearchListener {
 
-    public void resetTableRows();
+    void resetTableRows();
 
-    public void notifySearchResultTotalRowsCount(int count);
+    void notifySearchResultTotalRowsCount(int count);
 
-    public void notifySearchResult(List<ItemMeta> itemsMeta);
+    void notifySearchResult(List<ItemMeta> itemsMeta);
 
 }

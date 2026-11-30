@@ -23,19 +23,12 @@
  */
 package warehousebox.panel.outbounds;
 
-import java.awt.Adjustable;
-import java.awt.Color;
-import java.awt.Image;
-import javax.swing.Box;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
 import net.miginfocom.swing.MigLayout;
 import warehousebox.panel.menus.recipients.RecipientsImagePanel;
 import warehousebox.utility.scrollbarthin.ScrollBarThin;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -43,23 +36,28 @@ import warehousebox.utility.scrollbarthin.ScrollBarThin;
  */
 public class ItemsSearchPane {
 
-    private JPanel container;
-    private JTextField tfSearchQuery, tfRecipientFilter;
-    private ImageIcon imageIconRemoveNormal, imageIconRemoveHover, imageIconRemovePress;
-    private ScrollBarThin scrollBarThinTfSearchQuery, scrollBarThinTfRecipientFilter;
-    private JButton btnSearchQuery, btnRecipientFilter;
-    private JLabel btnRemoveRecipient;
-    private JCheckBox checkOutboundIdFilter,
-            checkItemIdFilter,
-            checkNameFilter,
-            checkSpecificationFilter,
-            checkNoteFilter,
-            checkConsumableFilter,
-            checkReturnableFilter,
-            checkScrapFilter;
-    private DateRange dateRange;
-    private RecipientsImagePanel recipientsImagePanel;
     private final Color colorTextField = new Color(84, 84, 84);
+    private final JPanel container;
+    private final JTextField tfSearchQuery;
+    private final JTextField tfRecipientFilter;
+    private final ImageIcon imageIconRemoveNormal;
+    private final ImageIcon imageIconRemoveHover;
+    private final ImageIcon imageIconRemovePress;
+    private final ScrollBarThin scrollBarThinTfSearchQuery;
+    private final ScrollBarThin scrollBarThinTfRecipientFilter;
+    private final JButton btnSearchQuery;
+    private final JButton btnRecipientFilter;
+    private final JLabel btnRemoveRecipient;
+    private final JCheckBox checkOutboundIdFilter;
+    private final JCheckBox checkItemIdFilter;
+    private final JCheckBox checkNameFilter;
+    private final JCheckBox checkSpecificationFilter;
+    private final JCheckBox checkNoteFilter;
+    private final JCheckBox checkConsumableFilter;
+    private final JCheckBox checkReturnableFilter;
+    private final JCheckBox checkScrapFilter;
+    private final DateRange dateRange;
+    private final RecipientsImagePanel recipientsImagePanel;
 
     public ItemsSearchPane() {
         container = new JPanel(new MigLayout("fillx"));

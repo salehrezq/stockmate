@@ -31,5 +31,5 @@ import java.util.Map;
  */
 public interface Collectable {
 
-    public Map collect();
+    Map collect();
 }

@@ -31,5 +31,5 @@ import warehousebox.db.model.Outbound;
  */
 public interface OutboundDeleteListener {
 
-    public void deleted(Outbound outbound);
+    void deleted(Outbound outbound);
 }

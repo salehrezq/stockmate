@@ -24,18 +24,18 @@
 package warehousebox.root;
 
 import com.formdev.flatlaf.FlatLightLaf;
-import java.awt.Toolkit;
-import javax.swing.JFrame;
-import javax.swing.UIManager;
 import warehousebox.db.Connect;
 import warehousebox.db.model.QuantityUnit;
 import warehousebox.db.model.Source;
-import warehousebox.panel.menus.Menu;
-import warehousebox.panel.tabs.Tabs;
 import warehousebox.panel.createandupdate.FormManagement;
 import warehousebox.panel.items.ItemImage;
 import warehousebox.panel.menus.ListableItemEditDialog;
 import warehousebox.panel.menus.ListableItemManage;
+import warehousebox.panel.menus.Menu;
+import warehousebox.panel.tabs.Tabs;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -49,6 +49,26 @@ public class MainRun {
 
     public static JFrame getFrame() {
         return MainRun.frame;
+    }
+
+    public static void main(String[] args) {
+        //Schedule a job for the event-dispatching thread:
+        //creating and showing this application's GUI.
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            /**
+             * ensure preallocator is set. Do the same job of
+             * Connect.ensurePreallocatorIsSet() but in JVM level. While the
+             * latter do it in the DB level.
+             */
+            System.setProperty("derby.language.sequence.preallocator", "1");
+            Connect.buildDatabaseIfNotExist();
+            FlatLightLaf.setup();
+            UIManager.put("Table.showVerticalLines", true);
+            UIManager.put("Table.showHorizontalLines", true);
+            MainRun mainRun = new MainRun();
+            mainRun.createAndShowGUI();
+            mainRun.linkActionToListeners();
+        });
     }
 
     private void createAndShowGUI() {
@@ -97,25 +117,5 @@ public class MainRun {
 //        ListableItemManage listableItemManageDialogeRecipient = menu.getListableItemManage(new Recipient());
 //        ListableItemEditDialog editDialogeForRecipient = listableItemManageDialogeRecipient.getListableItemEditDialog();
 //        editDialogeForRecipient.addListableUpdateListener(tabs.getOutboundsList());
-    }
-
-    public static void main(String[] args) {
-        //Schedule a job for the event-dispatching thread:
-        //creating and showing this application's GUI.
-        javax.swing.SwingUtilities.invokeLater(() -> {
-            /**
-             * ensure preallocator is set. Do the same job of
-             * Connect.ensurePreallocatorIsSet() but in JVM level. While the
-             * latter do it in the DB level.
-             */
-            System.setProperty("derby.language.sequence.preallocator", "1");
-            Connect.buildDatabaseIfNotExist();
-            FlatLightLaf.setup();
-            UIManager.put("Table.showVerticalLines", true);
-            UIManager.put("Table.showHorizontalLines", true);
-            MainRun mainRun = new MainRun();
-            mainRun.createAndShowGUI();
-            mainRun.linkActionToListeners();
-        });
     }
 }

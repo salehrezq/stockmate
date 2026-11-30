@@ -29,7 +29,7 @@ package warehousebox.utility.imagefilechooser;
  */
 public interface FilesSelectionLimitListener {
 
-    public void limitReached();
+    void limitReached();
 
-    public void limitReset();
+    void limitReset();
 }

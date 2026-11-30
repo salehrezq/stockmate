@@ -23,8 +23,9 @@
  */
 package warehousebox.utility.imagefilechooser;
 
-import java.util.List;
 import warehousebox.db.model.Image;
+
+import java.util.List;
 
 /**
  *
@@ -33,7 +34,7 @@ import warehousebox.db.model.Image;
 public interface ImagesSelectedListener {
 
     // public void imagesSelected(byte[] photoInBytes);
-    public void imagesSelected(List<Image> images);
+    void imagesSelected(List<Image> images);
 
-    public void imagesSelectedAfterImageRemoved(List<Image> images, Image removedImage);
+    void imagesSelectedAfterImageRemoved(List<Image> images, Image removedImage);
 }

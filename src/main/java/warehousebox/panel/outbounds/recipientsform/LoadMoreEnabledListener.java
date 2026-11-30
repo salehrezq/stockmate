@@ -29,5 +29,5 @@ package warehousebox.panel.outbounds.recipientsform;
  */
 public interface LoadMoreEnabledListener {
 
-    public void loadMoreEnabled(boolean enabled);
+    void loadMoreEnabled(boolean enabled);
 }

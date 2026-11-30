@@ -31,5 +31,5 @@ import warehousebox.utility.singularlisting.Listable;
  */
 public interface ListableUpdateListener {
 
-    public void listableUpdated(Listable listable, String oldlistableName);
+    void listableUpdated(Listable listable, String oldlistableName);
 }

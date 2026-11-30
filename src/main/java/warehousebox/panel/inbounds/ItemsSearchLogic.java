@@ -26,24 +26,6 @@ package warehousebox.panel.inbounds;
 import com.github.lgooddatepicker.components.DatePicker;
 import com.github.lgooddatepicker.optionalusertools.DateChangeListener;
 import com.github.lgooddatepicker.zinternaltools.DateChangeEvent;
-import java.awt.Color;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.prefs.Preferences;
-import java.util.regex.Pattern;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JTextField;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import warehousebox.db.CRUDInbounds;
 import warehousebox.db.CRUDListable;
 import warehousebox.db.model.Inbound;
@@ -53,16 +35,51 @@ import warehousebox.utility.singularlisting.Listable;
 import warehousebox.utility.singularlisting.ListableItemFormForFilters;
 import warehousebox.utility.singularlisting.ListableItemFormForFiltersListener;
 
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.prefs.Preferences;
+import java.util.regex.Pattern;
+
 /**
  *
  * @author Saleh
  */
 public class ItemsSearchLogic implements ListableItemFormForFiltersListener {
 
-    private List<ItemsSearchListener> itemsSearchListeners;
-    private String searchQuery, previousSearchQuery;
+    private static final String PREFS_INBOUND_ID_FILTER = "checkInboundIdFilter";
+    private static final String PREFS_ITEM_ID_FILTER = "checkItemIdFilter";
+    private static final String PREFS_NAME_FILTER = "checkNameFilter";
+    private static final String PREFS_SPECIFICATION_FILTER = "checkSpecificationFilter";
+    private static final String PREFS_DATE_RANGE_FILTER = "checkDateRangeFilter";
+    private static final String PREFS_DATE_START_FILTER = "checkDateStartFilter";
+    private static final String PREFS_DATE_END_FILTER = "checkDateEndFilter";
+    private static final String PREFS_SOURCE_OK = "sourceOk";
     private static int LIMIT,
             OFFSET;
+    private final Pattern pattern = Pattern.compile("\\d+");
+    private final Color colorError = new Color(255, 255, 0);
+    private final List<ItemsSearchListener> itemsSearchListeners;
+    private final SourceFilterDialog sourceFilterDialog;
+    private final SearchFilters searchFilters;
+    private final DocumentListener matchDigitsOnly;
+    private final DocumentListener textFieldContentReactHandler;
+    private final CheckBoxFiltersHandler checkBoxFiltersHandler;
+    private final Preferences prefs;
+    boolean isItemOrInboundIDChecked,
+            isAnyTextRelatedCheckboxesSelected,
+            isSourceSelected,
+            isDateRangeCheckSelected,
+            isDateRangeCheckSelectedCopy;
+    private String searchQuery, previousSearchQuery;
     private JTextField tfSearchQuery, tfSourceFilter;
     private JLabel btnRemoveSource;
     private JButton btnSearch;
@@ -73,29 +90,10 @@ public class ItemsSearchLogic implements ListableItemFormForFiltersListener {
             checkSpecificationFilter;
     private JButton btnSourceFilter;
     private ImageIcon imageIconRemoveNormal, imageIconRemoveHover, imageIconRemovePress;
-    private SourceFilterDialog sourceFilterDialog;
-    private SearchFilters searchFilters, searchFiltersImmutableCopy;
-    boolean isItemOrInboundIDChecked,
-            isAnyTextRelatedCheckboxesSelected,
-            isSourceSelected,
-            isDateRangeCheckSelected,
-            isDateRangeCheckSelectedCopy;
-    private DocumentListener matchDigitsOnly, textFieldContentReactHandler;
-    private final Pattern pattern = Pattern.compile("\\d+");
+    private SearchFilters searchFiltersImmutableCopy;
     private DateRange dateRange;
     private LocalDate oldDateStart, oldDateEnd;
     private DateChangeHandler dateChangeHandler;
-    private CheckBoxFiltersHandler checkBoxFiltersHandler;
-    private static final String PREFS_INBOUND_ID_FILTER = "checkInboundIdFilter";
-    private static final String PREFS_ITEM_ID_FILTER = "checkItemIdFilter";
-    private static final String PREFS_NAME_FILTER = "checkNameFilter";
-    private static final String PREFS_SPECIFICATION_FILTER = "checkSpecificationFilter";
-    private static final String PREFS_DATE_RANGE_FILTER = "checkDateRangeFilter";
-    private static final String PREFS_DATE_START_FILTER = "checkDateStartFilter";
-    private static final String PREFS_DATE_END_FILTER = "checkDateEndFilter";
-    private static final String PREFS_SOURCE_OK = "sourceOk";
-    private Preferences prefs;
-    private final Color colorError = new Color(255, 255, 0);
     private Source source;
 
     public ItemsSearchLogic() {
@@ -256,66 +254,6 @@ public class ItemsSearchLogic implements ListableItemFormForFiltersListener {
         btnSearch.setText(isAnySearchFiltersSelected() ? "Search" : "Get all");
     }
 
-    private class SearchHandler implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            previousSearchQuery = searchQuery;
-            searchQuery = tfSearchQuery.getText();
-            searchFilters.setSearchQuery(searchQuery);
-            searchFiltersImmutableCopy = new SearchFilters(searchFilters);
-            OFFSET = 0;
-            notifyResetTableRows();
-
-            if (searchFilters.isInboundIdFilter() || searchFilters.isItemIdFilter()) {
-                if (!pattern.matcher(searchQuery).matches()) {
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "Input must be digits.",
-                            "Invalide input",
-                            JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
-            }
-            String[] searchedWords = searchFilters.getSearchQuery();
-            if (searchedWords.length < 1 || (tfSearchQuery.getText().isBlank() && tfSearchQuery.getText().length() > 0)) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Search query is not valid for search",
-                        "Write some search query.",
-                        JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            if (searchFilters.isNameFilter() || searchFilters.isSpecificationFilter()) {
-                if (searchQuery.isBlank() || searchFilters.getSearchQuery().length < 1) {
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "Write some search query.",
-                            "Search query is empty",
-                            JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
-            }
-            notifySearchResultTotalRowsCount(CRUDInbounds.searchResultRowsCount(searchFilters));
-            LIMIT = ResultLimitSizePreference.getResultLimitSize();
-            List<Inbound> searchResults = CRUDInbounds.search(searchFilters, LIMIT, OFFSET);
-            if (searchResults.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "No matched results!", "Info",
-                        JOptionPane.PLAIN_MESSAGE);
-            }
-            notifySearchResult(searchResults);
-        }
-    }
-
-    private class LoadMoreHandler implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            OFFSET += LIMIT;
-            notifySearchResult(CRUDInbounds.search(searchFiltersImmutableCopy, LIMIT, OFFSET));
-        }
-    }
-
     private void tfSearchQueryIdChecker() {
         if (isItemOrInboundIDChecked) {
             if (pattern.matcher(tfSearchQuery.getText()).matches()) {
@@ -437,6 +375,66 @@ public class ItemsSearchLogic implements ListableItemFormForFiltersListener {
         btnSearch.setText(btnSearchText);
     }
 
+    private class SearchHandler implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            previousSearchQuery = searchQuery;
+            searchQuery = tfSearchQuery.getText();
+            searchFilters.setSearchQuery(searchQuery);
+            searchFiltersImmutableCopy = new SearchFilters(searchFilters);
+            OFFSET = 0;
+            notifyResetTableRows();
+
+            if (searchFilters.isInboundIdFilter() || searchFilters.isItemIdFilter()) {
+                if (!pattern.matcher(searchQuery).matches()) {
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Input must be digits.",
+                            "Invalide input",
+                            JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+            String[] searchedWords = searchFilters.getSearchQuery();
+            if (searchedWords.length < 1 || (tfSearchQuery.getText().isBlank() && tfSearchQuery.getText().length() > 0)) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Search query is not valid for search",
+                        "Write some search query.",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (searchFilters.isNameFilter() || searchFilters.isSpecificationFilter()) {
+                if (searchQuery.isBlank() || searchFilters.getSearchQuery().length < 1) {
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Write some search query.",
+                            "Search query is empty",
+                            JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+            notifySearchResultTotalRowsCount(CRUDInbounds.searchResultRowsCount(searchFilters));
+            LIMIT = ResultLimitSizePreference.getResultLimitSize();
+            List<Inbound> searchResults = CRUDInbounds.search(searchFilters, LIMIT, OFFSET);
+            if (searchResults.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "No matched results!", "Info",
+                        JOptionPane.PLAIN_MESSAGE);
+            }
+            notifySearchResult(searchResults);
+        }
+    }
+
+    private class LoadMoreHandler implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            OFFSET += LIMIT;
+            notifySearchResult(CRUDInbounds.search(searchFiltersImmutableCopy, LIMIT, OFFSET));
+        }
+    }
+
     private class CheckBoxFiltersHandler implements ActionListener {
 
         @Override
@@ -491,7 +489,7 @@ public class ItemsSearchLogic implements ListableItemFormForFiltersListener {
 
         @Override
         public void dateChanged(DateChangeEvent event) {
-            DatePicker datePicker = (DatePicker) event.getSource();
+            DatePicker datePicker = event.getSource();
 
             if (datePicker == dateRange.getDatePickerStart()) {
                 if (dateRange.getDatePickerStart().getDate().isAfter(dateRange.getDatePickerEnd().getDate())) {

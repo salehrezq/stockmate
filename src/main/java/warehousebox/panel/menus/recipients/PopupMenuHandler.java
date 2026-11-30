@@ -23,15 +23,6 @@
  */
 package warehousebox.panel.menus.recipients;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import javax.swing.JList;
-import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
-import javax.swing.JPopupMenu;
-import javax.swing.SwingUtilities;
 import warehousebox.db.CRUDRecipients;
 import warehousebox.db.CRUDRecipientsImages;
 import warehousebox.db.model.Recipient;
@@ -40,19 +31,25 @@ import warehousebox.panel.menus.recipients.form.RecipientsCreateUpdateDialog;
 import warehousebox.panel.menus.recipients.form.RecipientsFormControls;
 import warehousebox.utility.filemanage.ImageFileManager;
 
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
 /**
  *
  * @author Saleh
  */
 public class PopupMenuHandler implements ActionListener {
 
-    private RecipientsCreateUpdateDialog recipientsCreateUpdateDialog;
     private final JPopupMenu popupMenu;
     private final JMenuItem menuRecipientRemove;
     private final JMenuItem menuRecipientEdit;
-    private RecipientsList recipientsList;
-    private JList listing;
-    private RecipientsFormControls recipientsFormControls;
+    private final RecipientsCreateUpdateDialog recipientsCreateUpdateDialog;
+    private final RecipientsList recipientsList;
+    private final JList listing;
+    private final RecipientsFormControls recipientsFormControls;
     private Recipient recipient;
 
     public PopupMenuHandler(RecipientsControls rc) {

@@ -23,18 +23,6 @@
  */
 package warehousebox.panel.menus.recipients.form;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.image.BufferedImage;
-import java.util.ArrayList;
-import java.util.List;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JTextField;
 import warehousebox.db.CRUDRecipients;
 import warehousebox.db.CRUDRecipientsImages;
 import warehousebox.db.model.Recipient;
@@ -42,21 +30,33 @@ import warehousebox.db.model.RecipientImage;
 import warehousebox.panel.menus.recipients.form.imagefilechooser.IMGFileChooser;
 import warehousebox.utility.filemanage.ImageFileManager;
 
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author Saleh
  */
 public class RecipientsFormLogic {
 
-    private JTextField tfName;
-    private JButton btnBrowse, btnSubmit;
-    private ImageIcon imageIconRemoveNormal, imageIconRemoveHover, imageIconRemovePress;
-    private JLabel btnRemove;
-    private IMGFileChooser iMGFileChooser;
-    private RecipientsBrowsedImagePanel recipientsBrowsedImagePanel;
-    private List<RecipientCRUDListener> recipientCRUDListeners;
-    private List<RecipientImageCRUDListener> recipientImageCRUDListeners;
-    private RecipientsFormControls recipientsFormControls;
+    private final JTextField tfName;
+    private final JButton btnBrowse;
+    private final JButton btnSubmit;
+    private final ImageIcon imageIconRemoveNormal;
+    private final ImageIcon imageIconRemoveHover;
+    private final ImageIcon imageIconRemovePress;
+    private final JLabel btnRemove;
+    private final IMGFileChooser iMGFileChooser;
+    private final RecipientsBrowsedImagePanel recipientsBrowsedImagePanel;
+    private final List<RecipientCRUDListener> recipientCRUDListeners;
+    private final List<RecipientImageCRUDListener> recipientImageCRUDListeners;
+    private final RecipientsFormControls recipientsFormControls;
     private String recipientNameOld;
 
     public RecipientsFormLogic(RecipientsFormControls rc) {
@@ -197,8 +197,8 @@ public class RecipientsFormLogic {
                         if (recipientImageFromDB != null) {
                             // Delete the current image from file system
                             isImageFileDeleted = ImageFileManager.delete(recipientsBrowsedImagePanel
-                                    .getRecipientImageFromDB()
-                                    .getImageName(),
+                                            .getRecipientImageFromDB()
+                                            .getImageName(),
                                     CRUDRecipientsImages.DIRECTORYNAME);
 
                             if (!isImageFileDeleted) {
@@ -231,8 +231,8 @@ public class RecipientsFormLogic {
                             recipientImageNameOld = recipientImageFromDB.getImageName();
                             // Delete the current image from file system
                             isImageFileDeleted = ImageFileManager.delete(recipientsBrowsedImagePanel
-                                    .getRecipientImageFromDB()
-                                    .getImageName(),
+                                            .getRecipientImageFromDB()
+                                            .getImageName(),
                                     CRUDRecipientsImages.DIRECTORYNAME);
 
                             if (!isImageFileDeleted) {

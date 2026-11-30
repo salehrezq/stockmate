@@ -23,8 +23,15 @@
  */
 package warehousebox.panel.menus.recipients;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
+import net.coobird.thumbnailator.Thumbnails;
+import warehousebox.db.CRUDRecipientsImages;
+import warehousebox.db.model.RecipientImage;
+import warehousebox.panel.menus.recipients.form.RecipientImageCRUDListener;
+import warehousebox.panel.menus.recipients.utility.imagepane.ImagePane;
+
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
@@ -32,14 +39,6 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.imageio.ImageIO;
-import javax.swing.JPanel;
-import javax.swing.SwingWorker;
-import net.coobird.thumbnailator.Thumbnails;
-import warehousebox.db.CRUDRecipientsImages;
-import warehousebox.db.model.RecipientImage;
-import warehousebox.panel.menus.recipients.form.RecipientImageCRUDListener;
-import warehousebox.panel.menus.recipients.utility.imagepane.ImagePane;
 
 /**
  *
@@ -47,13 +46,15 @@ import warehousebox.panel.menus.recipients.utility.imagepane.ImagePane;
  */
 public class RecipientsImagePanel implements RecipientImageCRUDListener {
 
-    private JPanel panelContainer, panelContols;
-    private ImagePane imagePane;
+    private final JPanel panelContainer;
+    private final ImagePane imagePane;
+    private final int width;
+    private final int height;
+    private JPanel panelContols;
     private BufferedImage bufferedImagePlaceholder;
     private RecipientImage imagesSelected;
     private SwingWorker swingWorker;
     private ScheduledThreadPoolExecutor delayedSynchronousExecution;
-    private int width, height;
 
     public RecipientsImagePanel(int width, int height) {
         this.width = width;
@@ -81,8 +82,8 @@ public class RecipientsImagePanel implements RecipientImageCRUDListener {
         try {
             bufferedImagePlaceholder
                     = Thumbnails.of(ImageIO.read(getClass().getResource("/images/avatar-placeholder/avatar.png")))
-                            .size(width, height)
-                            .asBufferedImage();
+                    .size(width, height)
+                    .asBufferedImage();
         } catch (IOException ex) {
             Logger.getLogger(RecipientsImagePanel.class.getName()).log(Level.SEVERE, null, ex);
         }

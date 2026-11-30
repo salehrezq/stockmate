@@ -23,11 +23,11 @@
  */
 package warehousebox.panel.outbounds;
 
-import java.awt.BorderLayout;
-import javax.swing.JPanel;
-import javax.swing.JSplitPane;
 import warehousebox.db.model.QuantityUnit;
 import warehousebox.utility.recipientslisting.RecipientFormForFilters;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -35,16 +35,16 @@ import warehousebox.utility.recipientslisting.RecipientFormForFilters;
  */
 public class OutboundsTap extends JPanel {
 
-    private JSplitPane splitRightAndLeftPanes;
-    private JSplitPane splitSearchAndItemsListPane;
-    private JPanel panelGatherLeft,
-            panelGatherRight,
-            panelOutboundsList;
-    private ItemsSearchPane outboundsSearchPane;
-    private ItemsSearchLogic outboundsSearchLogic;
-    private OutboundsList outboundsList;
-    private ItemImage itemsImages;
-    private RowAttributesDisplay rowAttributesDisplay;
+    private final JSplitPane splitRightAndLeftPanes;
+    private final JSplitPane splitSearchAndItemsListPane;
+    private final JPanel panelGatherLeft;
+    private final JPanel panelGatherRight;
+    private final JPanel panelOutboundsList;
+    private final ItemsSearchPane outboundsSearchPane;
+    private final ItemsSearchLogic outboundsSearchLogic;
+    private final OutboundsList outboundsList;
+    private final ItemImage itemsImages;
+    private final RowAttributesDisplay rowAttributesDisplay;
 
     public OutboundsTap() {
 

@@ -23,12 +23,12 @@
  */
 package warehousebox.panel.inbounds;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.util.prefs.Preferences;
-import javax.swing.JDialog;
 import warehousebox.db.model.Source;
 import warehousebox.utility.singularlisting.ListableItemFormForFilters;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.prefs.Preferences;
 
 /**
  *
@@ -36,7 +36,7 @@ import warehousebox.utility.singularlisting.ListableItemFormForFilters;
  */
 public class SourceFilterDialog extends JDialog {
 
-    private ListableItemFormForFilters listableItemFormForFilters;
+    private final ListableItemFormForFilters listableItemFormForFilters;
 
     public SourceFilterDialog() {
         setLayout(new BorderLayout());

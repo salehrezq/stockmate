@@ -31,22 +31,22 @@ import java.util.Map;
  */
 public interface Listable {
 
-    public void setId(int id);
+    int getId();
 
-    public int getId();
+    void setId(int id);
 
-    public void setName(String name);
+    String getName();
 
-    public String getName();
+    void setName(String name);
 
-    public String getLabel();
+    String getLabel();
 
-    public String getDBEntityName();
+    String getDBEntityName();
 
-    public String getDBAttributeName();
+    String getDBAttributeName();
 
-    public Listable getNewInstance();
+    Listable getNewInstance();
 
-    public Map getConsumer();
+    Map getConsumer();
 
 }

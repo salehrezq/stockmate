@@ -29,5 +29,5 @@ package warehousebox.utility.singularlisting;
  */
 public interface LoadMoreEnabledListener {
 
-    public void loadMoreEnabled(boolean enabled);
+    void loadMoreEnabled(boolean enabled);
 }

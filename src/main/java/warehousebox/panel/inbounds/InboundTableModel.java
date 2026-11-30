@@ -23,15 +23,16 @@
  */
 package warehousebox.panel.inbounds;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import javax.swing.table.AbstractTableModel;
 import warehousebox.db.model.Inbound;
 import warehousebox.db.model.Item;
 import warehousebox.db.model.QuantityUnit;
 import warehousebox.db.model.Source;
+
+import javax.swing.table.AbstractTableModel;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -39,19 +40,19 @@ import warehousebox.db.model.Source;
  */
 public class InboundTableModel extends AbstractTableModel {
 
-    private String[] columnNames
+    private final String[] columnNames
             = {
-                "ID",
-                "Item ID",
-                "Qty",
-                "Unit",
-                "Source",
-                "Date",
-                "Name",
-                "Specification"
-            };
+            "ID",
+            "Item ID",
+            "Qty",
+            "Unit",
+            "Source",
+            "Date",
+            "Name",
+            "Specification"
+    };
 
-    private List<Inbound> inbounds;
+    private final List<Inbound> inbounds;
 
     public InboundTableModel() {
         inbounds = new ArrayList<>();
@@ -79,14 +80,10 @@ public class InboundTableModel extends AbstractTableModel {
     @Override
     public Class getColumnClass(int column) {
         return switch (column) {
-            case 3 ->
-                QuantityUnit.class;
-            case 4 ->
-                Source.class;
-            case 5 ->
-                LocalDate.class;
-            default ->
-                String.class;
+            case 3 -> QuantityUnit.class;
+            case 4 -> Source.class;
+            case 5 -> LocalDate.class;
+            default -> String.class;
         };
     }
 
@@ -100,24 +97,15 @@ public class InboundTableModel extends AbstractTableModel {
         Inbound inbound = getInbound(row);
 
         return switch (column) {
-            case 0 ->
-                inbound.getId();
-            case 1 ->
-                inbound.getItem().getId();
-            case 2 ->
-                inbound.getQuantity();
-            case 3 ->
-                inbound.getItem().getQuantityUnit().getName();
-            case 4 ->
-                inbound.getSource().getName();
-            case 5 ->
-                inbound.getDate();
-            case 6 ->
-                inbound.getItem().getName();
-            case 7 ->
-                inbound.getItem().getSpecification();
-            default ->
-                null;
+            case 0 -> inbound.getId();
+            case 1 -> inbound.getItem().getId();
+            case 2 -> inbound.getQuantity();
+            case 3 -> inbound.getItem().getQuantityUnit().getName();
+            case 4 -> inbound.getSource().getName();
+            case 5 -> inbound.getDate();
+            case 6 -> inbound.getItem().getName();
+            case 7 -> inbound.getItem().getSpecification();
+            default -> null;
         };
     }
 
@@ -126,22 +114,14 @@ public class InboundTableModel extends AbstractTableModel {
         Inbound inbound = getInbound(row);
 
         switch (column) {
-            case 0 ->
-                inbound.setId((int) value);
-            case 1 ->
-                inbound.setItem((Item) value); // Item Id
-            case 2 ->
-                inbound.setQuantity((BigDecimal) value);
-            case 3 ->
-                inbound.setItem((Item) value); // Item Quantity unit
-            case 4 ->
-                inbound.setSource((Source) value);
-            case 5 ->
-                inbound.setDate((LocalDate) value);
-            case 6 ->
-                inbound.setItem((Item) value); // Item Name
-            case 7 ->
-                inbound.setItem((Item) value); // Item Specification
+            case 0 -> inbound.setId((int) value);
+            case 1 -> inbound.setItem((Item) value); // Item Id
+            case 2 -> inbound.setQuantity((BigDecimal) value);
+            case 3 -> inbound.setItem((Item) value); // Item Quantity unit
+            case 4 -> inbound.setSource((Source) value);
+            case 5 -> inbound.setDate((LocalDate) value);
+            case 6 -> inbound.setItem((Item) value); // Item Name
+            case 7 -> inbound.setItem((Item) value); // Item Specification
         }
         fireTableCellUpdated(row, column);
     }

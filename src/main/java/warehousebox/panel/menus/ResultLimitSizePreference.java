@@ -23,21 +23,14 @@
  */
 package warehousebox.panel.menus;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.prefs.Preferences;
 import java.util.regex.Pattern;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 
 /**
  *
@@ -45,13 +38,13 @@ import javax.swing.event.DocumentListener;
  */
 public class ResultLimitSizePreference extends JDialog {
 
+    private static final String PREFS_DB_RESULT_LIMIT_SIZE = "DB_RESULT_LIMIT_SIZE";
+    private static final int DEFAULT_LIMIT = 20;
+    private static Preferences prefs;
     private final JTextField tfResultLimitSizeLimit;
     private final JButton btnSave;
     private final JButton btnCancel;
     private final BtnHandler btnHandler;
-    private static Preferences prefs;
-    private static final String PREFS_DB_RESULT_LIMIT_SIZE = "DB_RESULT_LIMIT_SIZE";
-    private static final int DEFAULT_LIMIT = 20;
     // Regular expression to validate numbers from 1 to 100
     private final Pattern pattern = Pattern.compile("^[1-9][0-9]?$|^100$");
     private final Color colorError = new Color(255, 255, 0);
@@ -87,6 +80,20 @@ public class ResultLimitSizePreference extends JDialog {
         return prefs.getInt(PREFS_DB_RESULT_LIMIT_SIZE, DEFAULT_LIMIT);
     }
 
+    protected void initializeWithSavedLimitSize() {
+        tfResultLimitSizeLimit.setText(String.valueOf(prefs.getInt(PREFS_DB_RESULT_LIMIT_SIZE, DEFAULT_LIMIT)));
+    }
+
+    private void tfValidateNumber() {
+        if (pattern.matcher(tfResultLimitSizeLimit.getText()).matches()) {
+            tfResultLimitSizeLimit.setBackground(Color.WHITE);
+            btnSave.setEnabled(true);
+        } else {
+            tfResultLimitSizeLimit.setBackground(colorError);
+            btnSave.setEnabled(false);
+        }
+    }
+
     private class BtnHandler implements ActionListener {
 
         @Override
@@ -118,20 +125,6 @@ public class ResultLimitSizePreference extends JDialog {
             } catch (NumberFormatException ex) {
                 return false;
             }
-        }
-    }
-
-    protected void initializeWithSavedLimitSize() {
-        tfResultLimitSizeLimit.setText(String.valueOf(prefs.getInt(PREFS_DB_RESULT_LIMIT_SIZE, DEFAULT_LIMIT)));
-    }
-
-    private void tfValidateNumber() {
-        if (pattern.matcher(tfResultLimitSizeLimit.getText()).matches()) {
-            tfResultLimitSizeLimit.setBackground(Color.WHITE);
-            btnSave.setEnabled(true);
-        } else {
-            tfResultLimitSizeLimit.setBackground(colorError);
-            btnSave.setEnabled(false);
         }
     }
 

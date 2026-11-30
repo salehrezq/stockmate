@@ -31,5 +31,5 @@ import warehousebox.db.model.Recipient;
  */
 public interface RecipientFormForFiltersListener {
 
-    public void selectedListable(Recipient listable);
+    void selectedListable(Recipient listable);
 }

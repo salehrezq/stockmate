@@ -29,9 +29,9 @@ package warehousebox.utility.horizontalspinner;
  */
 public class Renderer {
 
-    private int value;
+    private final int value;
 
-    private String valueString;
+    private final String valueString;
 
     public Renderer(int value, int maximum) {
         this.value = value;

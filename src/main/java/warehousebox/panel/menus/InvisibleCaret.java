@@ -27,8 +27,9 @@ package warehousebox.panel.menus;
  *
  * @author Saleh
  */
-import java.awt.Graphics;
-import javax.swing.text.*;
+
+import javax.swing.text.DefaultCaret;
+import java.awt.*;
 
 public class InvisibleCaret extends DefaultCaret {
 

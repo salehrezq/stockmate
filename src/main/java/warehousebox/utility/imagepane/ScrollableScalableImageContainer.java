@@ -23,8 +23,11 @@
  */
 package warehousebox.utility.imagepane;
 
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
+import warehousebox.db.CRUDImages;
+import warehousebox.db.model.Image;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseWheelEvent;
@@ -33,16 +36,6 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import javax.swing.AbstractAction;
-import javax.swing.ActionMap;
-import javax.swing.ImageIcon;
-import javax.swing.InputMap;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.JScrollPane;
-import javax.swing.KeyStroke;
-import warehousebox.db.CRUDImages;
-import warehousebox.db.model.Image;
 
 /**
  *
@@ -50,18 +43,18 @@ import warehousebox.db.model.Image;
  */
 public class ScrollableScalableImageContainer {
 
-    private JScrollPane scrollableContainer;
-    private JLabel lbImage;
+    private final JScrollPane scrollableContainer;
+    private final JLabel lbImage;
+    private final MouseWheelMovedHandler mouseWheelMovedHandler;
+    private final KeyStroke keyStrokeCTRLRelease;
+    private final ActionMap actionMap;
+    private final InputMap inputMap;
+    private final ImageScaleSaveHandler imageScaleSaveHandler;
+    private final NoImageResponse noImageResponse;
+    private final LoadingFeedback loadingFeedback;
+    public BufferedImage bufferedImage;
     BigDecimal scale, increment, upper, lower;
     private Image image;
-    public BufferedImage bufferedImage;
-    private MouseWheelMovedHandler mouseWheelMovedHandler;
-    private KeyStroke keyStrokeCTRLRelease;
-    private ActionMap actionMap;
-    private InputMap inputMap;
-    private ImageScaleSaveHandler imageScaleSaveHandler;
-    private NoImageResponse noImageResponse;
-    private LoadingFeedback loadingFeedback;
 
     public ScrollableScalableImageContainer() {
         increment = new BigDecimal("0.05");
@@ -131,8 +124,8 @@ public class ScrollableScalableImageContainer {
         int imageWidth = bufferedImage.getWidth();
         int imageHeight = bufferedImage.getHeight();
         BufferedImage bi = new BufferedImage(
-                (int) (multiply(imageWidth, scale)),
-                (int) (multiply(imageHeight, scale)),
+                multiply(imageWidth, scale),
+                multiply(imageHeight, scale),
                 bufferedImage.getType());
         Graphics2D g2 = bi.createGraphics();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,

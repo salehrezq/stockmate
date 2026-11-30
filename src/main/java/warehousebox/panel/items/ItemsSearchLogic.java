@@ -23,22 +23,20 @@
  */
 package warehousebox.panel.items;
 
-import java.awt.Color;
+import warehousebox.db.CRUDItems;
+import warehousebox.db.model.ItemMeta;
+import warehousebox.panel.menus.ResultLimitSizePreference;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.prefs.Preferences;
 import java.util.regex.Pattern;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JOptionPane;
-import javax.swing.JTextField;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import warehousebox.db.CRUDItems;
-import warehousebox.db.model.ItemMeta;
-import warehousebox.panel.menus.ResultLimitSizePreference;
 
 /**
  *
@@ -46,26 +44,28 @@ import warehousebox.panel.menus.ResultLimitSizePreference;
  */
 public class ItemsSearchLogic {
 
-    private List<ItemsSearchListener> itemsSearchListeners;
-    private String searchQuery, previousSearchQuery;
+    private static final String PREFS_CODE_FILTER = "checkIdFilter";
+    private static final String PREFS_NAME_FILTER = "checkNameFilter";
+    private static final String PREFS_SPECIFICATION_FILTER = "checkSpecificationFilter";
     private static int LIMIT,
             OFFSET;
+    private final Pattern pattern = Pattern.compile("\\d+");
+    private final Color colorError = new Color(255, 255, 0);
+    private final List<ItemsSearchListener> itemsSearchListeners;
+    private final SearchFilters searchFilters;
+    private final DocumentListener matchDigitsOnly;
+    private final DocumentListener textFieldContentReactHandler;
+    private final Preferences prefs;
+    private final CheckBoxFiltersHandler checkBoxFiltersHandler;
+    boolean isIdChecked;
+    private String searchQuery, previousSearchQuery;
     private JTextField tfSearchQuery;
     private JButton btnSearch;
     private JButton btnLoadMore;
     private JCheckBox checkIdFilter,
             checkNameFilter,
             checkSpecificationFilter;
-    private SearchFilters searchFilters, searchFiltersImmutableCopy;
-    boolean isIdChecked;
-    private DocumentListener matchDigitsOnly, textFieldContentReactHandler;
-    private final Pattern pattern = Pattern.compile("\\d+");
-    private Preferences prefs;
-    private static final String PREFS_CODE_FILTER = "checkIdFilter";
-    private static final String PREFS_NAME_FILTER = "checkNameFilter";
-    private static final String PREFS_SPECIFICATION_FILTER = "checkSpecificationFilter";
-    private CheckBoxFiltersHandler checkBoxFiltersHandler;
-    private final Color colorError = new Color(255, 255, 0);
+    private SearchFilters searchFiltersImmutableCopy;
 
     public ItemsSearchLogic() {
         checkBoxFiltersHandler = new CheckBoxFiltersHandler();
@@ -143,7 +143,7 @@ public class ItemsSearchLogic {
         });
     }
 
-//    public void notifySearchQuery(String currentQuery, String previousQuery) {
+    //    public void notifySearchQuery(String currentQuery, String previousQuery) {
 //        this.itemsSearchListeners.forEach((itemsSearchListener) -> {
 //            itemsSearchListener.notifySearchQuery(currentQuery, previousQuery);
 //        });
@@ -152,67 +152,6 @@ public class ItemsSearchLogic {
         this.itemsSearchListeners.forEach((itemsSearchListener) -> {
             itemsSearchListener.notifySearchResult(itemsMeta);
         });
-    }
-
-    private class SearchHandler implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            previousSearchQuery = searchQuery;
-            searchQuery = tfSearchQuery.getText();
-            searchFilters.setSearchQuery(searchQuery);
-            searchFiltersImmutableCopy = new SearchFilters(searchFilters);
-            OFFSET = 0;
-            notifyResetTableRows();
-
-            if (searchFilters.isIdFilter()) {
-                if (!pattern.matcher(searchQuery).matches()) {
-                    btnLoadMore.setEnabled(false);
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "Input must be digits.",
-                            "Invalide input",
-                            JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
-            }
-            String[] searchedWords = searchFilters.getSearchQuery();
-            if (searchedWords.length < 1 || (tfSearchQuery.getText().isBlank() && tfSearchQuery.getText().length() > 0)) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Search query is not valid for search",
-                        "Write some search query.",
-                        JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            if (searchFilters.isNameFilter() || searchFilters.isSpecificationFilter()) {
-                if (searchQuery.isBlank() || searchFilters.getSearchQuery().length < 1) {
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "Write some search query.",
-                            "Search query is empty",
-                            JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
-            }
-            notifySearchResultTotalRowsCount(CRUDItems.searchResultRowsCount(searchFilters));
-            LIMIT = ResultLimitSizePreference.getResultLimitSize();
-            List<ItemMeta> searchResults = CRUDItems.search(searchFilters, LIMIT, OFFSET);
-            if (searchResults.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "No matched results!", "Info",
-                        JOptionPane.PLAIN_MESSAGE);
-            }
-            notifySearchResult(searchResults);
-        }
-    }
-
-    private class LoadMoreHandler implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            OFFSET += LIMIT;
-            notifySearchResult(CRUDItems.search(searchFiltersImmutableCopy, LIMIT, OFFSET));
-        }
     }
 
     private void tfSearchQueryIdChecker() {
@@ -279,6 +218,67 @@ public class ItemsSearchLogic {
             btnSearchText = "Get";
         }
         btnSearch.setText(btnSearchText);
+    }
+
+    private class SearchHandler implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            previousSearchQuery = searchQuery;
+            searchQuery = tfSearchQuery.getText();
+            searchFilters.setSearchQuery(searchQuery);
+            searchFiltersImmutableCopy = new SearchFilters(searchFilters);
+            OFFSET = 0;
+            notifyResetTableRows();
+
+            if (searchFilters.isIdFilter()) {
+                if (!pattern.matcher(searchQuery).matches()) {
+                    btnLoadMore.setEnabled(false);
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Input must be digits.",
+                            "Invalide input",
+                            JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+            String[] searchedWords = searchFilters.getSearchQuery();
+            if (searchedWords.length < 1 || (tfSearchQuery.getText().isBlank() && tfSearchQuery.getText().length() > 0)) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Search query is not valid for search",
+                        "Write some search query.",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (searchFilters.isNameFilter() || searchFilters.isSpecificationFilter()) {
+                if (searchQuery.isBlank() || searchFilters.getSearchQuery().length < 1) {
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Write some search query.",
+                            "Search query is empty",
+                            JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+            notifySearchResultTotalRowsCount(CRUDItems.searchResultRowsCount(searchFilters));
+            LIMIT = ResultLimitSizePreference.getResultLimitSize();
+            List<ItemMeta> searchResults = CRUDItems.search(searchFilters, LIMIT, OFFSET);
+            if (searchResults.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "No matched results!", "Info",
+                        JOptionPane.PLAIN_MESSAGE);
+            }
+            notifySearchResult(searchResults);
+        }
+    }
+
+    private class LoadMoreHandler implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            OFFSET += LIMIT;
+            notifySearchResult(CRUDItems.search(searchFiltersImmutableCopy, LIMIT, OFFSET));
+        }
     }
 
     private class CheckBoxFiltersHandler implements ActionListener {

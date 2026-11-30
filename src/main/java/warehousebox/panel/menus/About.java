@@ -23,11 +23,10 @@
  */
 package warehousebox.panel.menus;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Desktop;
-import java.awt.Dimension;
-import java.awt.Font;
+import javax.swing.*;
+import javax.swing.event.HyperlinkEvent;
+import javax.swing.event.HyperlinkListener;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentEvent;
@@ -35,15 +34,6 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JEditorPane;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.event.HyperlinkEvent;
-import javax.swing.event.HyperlinkListener;
 
 /**
  *
@@ -51,16 +41,16 @@ import javax.swing.event.HyperlinkListener;
  */
 public class About extends JDialog implements HyperlinkListener {
 
-    private JPanel panel;
     private final int width;
     private final int height;
     private final Color bgColor;
     private final Font font;
-    private ImageIcon image;
-    private StringBuilder stringBuilder;
-    private JEditorPane aboutPane;
-    private JButton btnClose;
-    private About thisInstance = About.this;
+    private final JPanel panel;
+    private final ImageIcon image;
+    private final StringBuilder stringBuilder;
+    private final JEditorPane aboutPane;
+    private final JButton btnClose;
+    private final About thisInstance = About.this;
 
     public About(JFrame owner, String title, boolean modal) {
         super(owner, title, modal);

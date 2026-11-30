@@ -23,12 +23,10 @@
  */
 package warehousebox.panel.menus.recipients;
 
-import java.awt.BorderLayout;
-import java.awt.Frame;
-import javax.swing.JButton;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
 import warehousebox.panel.menus.recipients.form.RecipientsCreateUpdateDialog;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -36,13 +34,16 @@ import warehousebox.panel.menus.recipients.form.RecipientsCreateUpdateDialog;
  */
 public class RecipientsControls {
 
-    private JPanel container, panelLeft;
-    private JPanel controls;
-    private JButton btnAdd, btnSearchQuery, btnLoadMore;
-    private JTextField tfSearch;
-    private RecipientsList recipientsList;
-    private RecipientsCreateUpdateDialog recipientsCreateUpdateDialog;
-    private RecipientsImagePanel recipientsImagePanel;
+    private final JPanel container;
+    private final JPanel panelLeft;
+    private final JPanel controls;
+    private final JButton btnAdd;
+    private final JButton btnSearchQuery;
+    private final JButton btnLoadMore;
+    private final JTextField tfSearch;
+    private final RecipientsList recipientsList;
+    private final RecipientsCreateUpdateDialog recipientsCreateUpdateDialog;
+    private final RecipientsImagePanel recipientsImagePanel;
 
     public RecipientsControls(Frame owner) {
         container = new JPanel(new BorderLayout());

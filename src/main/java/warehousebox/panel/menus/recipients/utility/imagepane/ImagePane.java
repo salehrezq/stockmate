@@ -23,15 +23,15 @@
  */
 package warehousebox.panel.menus.recipients.utility.imagepane;
 
-import java.awt.Dimension;
+import net.coobird.thumbnailator.Thumbnails;
+import warehousebox.db.model.RecipientImage;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
-import net.coobird.thumbnailator.Thumbnails;
-import warehousebox.db.model.RecipientImage;
 
 /**
  *
@@ -39,12 +39,13 @@ import warehousebox.db.model.RecipientImage;
  */
 public class ImagePane {
 
-    private JLabel lbImage;
-    private RecipientImage recipientImage;
+    private final JLabel lbImage;
+    private final NoImageResponse noImageResponse;
+    private final LoadingFeedback loadingFeedback;
+    private final int width;
+    private final int height;
     public BufferedImage bufferedImage;
-    private NoImageResponse noImageResponse;
-    private LoadingFeedback loadingFeedback;
-    private int width, height;
+    private RecipientImage recipientImage;
 
     public ImagePane(int width, int height) {
         this.width = width;

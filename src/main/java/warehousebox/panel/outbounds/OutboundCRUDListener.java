@@ -23,8 +23,9 @@
  */
 package warehousebox.panel.outbounds;
 
-import java.math.BigDecimal;
 import warehousebox.db.model.Outbound;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -32,7 +33,7 @@ import warehousebox.db.model.Outbound;
  */
 public interface OutboundCRUDListener {
 
-    public void created(Outbound outbound);
+    void created(Outbound outbound);
 
-    public void updated(Outbound outbound, BigDecimal oldQuantity);
+    void updated(Outbound outbound, BigDecimal oldQuantity);
 }

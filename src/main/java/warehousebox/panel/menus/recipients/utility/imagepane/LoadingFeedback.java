@@ -23,8 +23,7 @@
  */
 package warehousebox.panel.menus.recipients.utility.imagepane;
 
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
+import javax.swing.*;
 
 /**
  *
@@ -32,7 +31,7 @@ import javax.swing.JLabel;
  */
 public class LoadingFeedback {
 
-    private JLabel container;
+    private final JLabel container;
     private ImageIcon loading;
 
     public LoadingFeedback(JLabel container) {

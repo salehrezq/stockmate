@@ -29,5 +29,5 @@ package warehousebox.utility.recipientslisting;
  */
 public interface LoadMoreEnabledListener {
 
-    public void loadMoreEnabled(boolean enabled);
+    void loadMoreEnabled(boolean enabled);
 }

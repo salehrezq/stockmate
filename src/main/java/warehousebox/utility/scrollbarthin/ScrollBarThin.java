@@ -23,8 +23,8 @@
  */
 package warehousebox.utility.scrollbarthin;
 
-import java.awt.Dimension;
-import javax.swing.JScrollBar;
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *

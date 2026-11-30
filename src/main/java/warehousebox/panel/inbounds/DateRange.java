@@ -25,11 +25,10 @@ package warehousebox.panel.inbounds;
 
 import com.github.lgooddatepicker.components.DatePicker;
 import com.github.lgooddatepicker.components.DatePickerSettings;
+
+import javax.swing.*;
 import java.time.LocalDate;
 import java.util.Locale;
-import javax.swing.JCheckBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 
 /**
  *
@@ -37,14 +36,14 @@ import javax.swing.JPanel;
  */
 public class DateRange {
 
-    private JPanel container;
-    private DatePicker datePickerStart,
-            datePickerEnd;
-    private DatePickerSettings datePickerSettingsStart,
-            datePickerSettingsEnd;
-    private JLabel lbDateStart,
-            lbDateEnd;
-    private JCheckBox checkDateFilter;
+    private final JPanel container;
+    private final DatePicker datePickerStart;
+    private final DatePicker datePickerEnd;
+    private final DatePickerSettings datePickerSettingsStart;
+    private final DatePickerSettings datePickerSettingsEnd;
+    private final JLabel lbDateStart;
+    private final JLabel lbDateEnd;
+    private final JCheckBox checkDateFilter;
 
     public DateRange() {
         checkDateFilter = new JCheckBox("Date range:");

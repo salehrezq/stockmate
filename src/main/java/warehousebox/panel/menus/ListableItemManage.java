@@ -23,33 +23,21 @@
  */
 package warehousebox.panel.menus;
 
-import java.awt.Adjustable;
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import warehousebox.utility.singularlisting.ListableConsumer;
+import warehousebox.db.CRUDListable;
+import warehousebox.db.QueryWordsProcessor;
+import warehousebox.utility.scrollbarthin.ScrollBarThin;
 import warehousebox.utility.singularlisting.Listable;
-import java.awt.Frame;
+import warehousebox.utility.singularlisting.ListableConsumer;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
-import javax.swing.Box;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JPopupMenu;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import warehousebox.utility.scrollbarthin.ScrollBarThin;
-import warehousebox.db.CRUDListable;
-import warehousebox.db.QueryWordsProcessor;
 
 /**
  *
@@ -57,25 +45,33 @@ import warehousebox.db.QueryWordsProcessor;
  */
 public class ListableItemManage extends JDialog implements ListableConsumer {
 
-    private JPanel container, panelSearch, panelList, panelCreate;
-    private JLabel label;
-    private JTextField tfSearch, tfCreate;
-    private ScrollBarThin scrollBarThinTfSearch, scrollBarThinTfCreate;
-    private JButton btnSearch, btnClose, btnSubmit, btnLoadMore;
-    private ListOfListable listOfListable;
-    private JList listing;
-    private Listable listableImplementation;
-    // private ActionListener btnListener;
-    private ListableItemManage thisListableItemManageClass;
-    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
     private static int LIMIT,
             OFFSET;
-    private String[] searchedWordsImmutableCopy;
     private final JPopupMenu popupMenu;
     private final JMenuItem menuListableRemove;
     private final JMenuItem menuListableEdit;
-    private ListableItemEditDialog listableItemEditDialog;
-    private PopupMenuListableHandler popupMenuListableHandler;
+    private final JPanel container;
+    private final JPanel panelSearch;
+    private final JPanel panelList;
+    private final JPanel panelCreate;
+    private final JLabel label;
+    private final JTextField tfSearch;
+    private final JTextField tfCreate;
+    private final ScrollBarThin scrollBarThinTfSearch;
+    private final ScrollBarThin scrollBarThinTfCreate;
+    private final JButton btnSearch;
+    private final JButton btnClose;
+    private final JButton btnSubmit;
+    private final JButton btnLoadMore;
+    private final ListOfListable listOfListable;
+    private final JList listing;
+    // private ActionListener btnListener;
+    private final ListableItemManage thisListableItemManageClass;
+    private final ListableItemEditDialog listableItemEditDialog;
+    private final PopupMenuListableHandler popupMenuListableHandler;
+    private Listable listableImplementation;
+    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
+    private String[] searchedWordsImmutableCopy;
     private Listable listable;
 
     public ListableItemManage(Frame owner, String title, boolean modal) {
@@ -242,7 +238,7 @@ public class ListableItemManage extends JDialog implements ListableConsumer {
                 if (created) {
                     JOptionPane.showMessageDialog(thisListableItemManageClass,
                             listableImplementation.getLabel() + " " + tfCreate.getText() + " "
-                            + "was added successfully. You can find it on a next search.",
+                                    + "was added successfully. You can find it on a next search.",
                             "Success",
                             JOptionPane.INFORMATION_MESSAGE);
                     tfCreate.setText(null);

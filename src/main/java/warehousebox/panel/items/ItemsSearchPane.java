@@ -23,13 +23,10 @@
  */
 package warehousebox.panel.items;
 
-import java.awt.Adjustable;
-import javax.swing.Box;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
 import warehousebox.utility.scrollbarthin.ScrollBarThin;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -37,13 +34,13 @@ import warehousebox.utility.scrollbarthin.ScrollBarThin;
  */
 public class ItemsSearchPane extends JPanel {
 
-    private JPanel container;
-    private JTextField tfSearchQuery;
-    private ScrollBarThin scrollBarThinTfSearchQuery;
-    private JButton btnSearchQuery;
-    private JCheckBox checkIdFilter,
-            checkNameFilter,
-            checkSpecificationFilter;
+    private final JPanel container;
+    private final JTextField tfSearchQuery;
+    private final ScrollBarThin scrollBarThinTfSearchQuery;
+    private final JButton btnSearchQuery;
+    private final JCheckBox checkIdFilter;
+    private final JCheckBox checkNameFilter;
+    private final JCheckBox checkSpecificationFilter;
 
     public ItemsSearchPane() {
         container = new JPanel();

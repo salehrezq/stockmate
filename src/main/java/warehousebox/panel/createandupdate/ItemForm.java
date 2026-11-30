@@ -23,20 +23,15 @@
  */
 package warehousebox.panel.createandupdate;
 
-import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import java.awt.Component;
-import java.awt.Container;
-import java.awt.FocusTraversalPolicy;
+import warehousebox.utility.imagefilechooser.IMGFileChooser;
+import warehousebox.utility.singularlisting.LoadMoreEnabledListener;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JPanel;
-import warehousebox.utility.imagefilechooser.IMGFileChooser;
-import warehousebox.utility.singularlisting.LoadMoreEnabledListener;
 
 /**
  *
@@ -46,21 +41,24 @@ public class ItemForm extends JPanel
         implements Navigatable,
         LoadMoreEnabledListener {
 
-    private JPanel panelCards;
-    private CardLayout cardLayout;
     private final static String FORMTEXTFIELDS = "Form text fields";
     private final static String IMAGEPREVIEW = "Card image";
-    private ItemFormTextFields itemFormTextFields;
-    private ItemFormImage itemFormImage;
-    private FormManagement formManagement;
-    private ArrayList<Collectable> collectables;
+    private final JPanel panelCards;
+    private final CardLayout cardLayout;
+    private final ItemFormTextFields itemFormTextFields;
+    private final ItemFormImage itemFormImage;
+    private final FormManagement formManagement;
+    private final ArrayList<Collectable> collectables;
+    private final JButton btnPrevious;
+    private final JButton btnNext;
+    private final JButton btnSubmit;
+    private final JButton btnLoadMore;
+    private final FocusTraversPolicySwitchHandler focusTraversPolicySwitchHandler;
     private BoxLayout boxLayout;
     private IMGFileChooser iMGFileChooser;
     private List<Component> order;
     private FocusTraversalPolicyCreateItemDialoge focusTraversalPolicyForCreateItemDialoge;
     private boolean loadMoreButtonAdded;
-    private JButton btnPrevious, btnNext, btnSubmit, btnLoadMore;
-    private FocusTraversPolicySwitchHandler focusTraversPolicySwitchHandler;
 
     public ItemForm() {
         collectables = new ArrayList<>();
@@ -184,7 +182,7 @@ public class ItemForm extends JPanel
     public static class FocusTraversalPolicyCreateItemDialoge
             extends FocusTraversalPolicy {
 
-        private List<Component> order;
+        private final List<Component> order;
 
         public FocusTraversalPolicyCreateItemDialoge(List<Component> order) {
             this.order = order;
@@ -192,14 +190,14 @@ public class ItemForm extends JPanel
 
         @Override
         public Component getComponentAfter(Container focusCycleRoot,
-                Component aComponent) {
+                                           Component aComponent) {
             int idx = (order.indexOf(aComponent) + 1) % order.size();
             return order.get(idx);
         }
 
         @Override
         public Component getComponentBefore(Container focusCycleRoot,
-                Component aComponent) {
+                                            Component aComponent) {
             int idx = order.indexOf(aComponent) - 1;
             if (idx < 0) {
                 idx = order.size() - 1;

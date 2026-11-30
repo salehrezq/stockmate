@@ -23,7 +23,7 @@
  */
 package warehousebox.utility.horizontalspinner;
 
-import javax.swing.JSpinner;
+import javax.swing.*;
 
 /**
  *
@@ -31,7 +31,7 @@ import javax.swing.JSpinner;
  */
 public class SpinnerH {
 
-    private JSpinner spinner;
+    private final JSpinner spinner;
 
     public SpinnerH() {
         spinner = new JSpinner();

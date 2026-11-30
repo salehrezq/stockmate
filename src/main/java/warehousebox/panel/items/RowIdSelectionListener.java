@@ -29,7 +29,7 @@ package warehousebox.panel.items;
  */
 public interface RowIdSelectionListener {
 
-    public void selectedRowId(int rowId);
+    void selectedRowId(int rowId);
 
-    public void selectedRowHasBeenDeleted();
+    void selectedRowHasBeenDeleted();
 }

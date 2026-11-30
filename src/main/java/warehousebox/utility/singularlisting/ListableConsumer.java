@@ -23,13 +23,11 @@
  */
 package warehousebox.utility.singularlisting;
 
-import warehousebox.utility.singularlisting.Listable;
-
 /**
  *
  * @author Saleh
  */
 public interface ListableConsumer {
 
-    public void setListableImpl(Listable listableImplementation);
+    void setListableImpl(Listable listableImplementation);
 }

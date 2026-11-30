@@ -23,9 +23,10 @@
  */
 package warehousebox.db.model;
 
+import warehousebox.utility.singularlisting.Listable;
+
 import java.util.HashMap;
 import java.util.Map;
-import warehousebox.utility.singularlisting.Listable;
 
 /**
  *
@@ -33,17 +34,12 @@ import warehousebox.utility.singularlisting.Listable;
  */
 public class Recipient implements Listable {
 
-    private int id;
-    private String name;
     private final String strLabel = "Recipient";
     private final String dbEntityName = "recipients";
     private final String dbAttributeName = "name";
+    private int id;
+    private String name;
     private Map consumer;
-
-    @Override
-    public void setId(int id) {
-        this.id = id;
-    }
 
     @Override
     public int getId() {
@@ -51,13 +47,18 @@ public class Recipient implements Listable {
     }
 
     @Override
-    public void setName(String name) {
-        this.name = name;
+    public void setId(int id) {
+        this.id = id;
     }
 
     @Override
     public String getName() {
         return this.name;
+    }
+
+    @Override
+    public void setName(String name) {
+        this.name = name;
     }
 
     @Override

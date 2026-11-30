@@ -23,11 +23,9 @@
  */
 package warehousebox.utility.imagepane;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
-import javax.swing.Timer;
 
 /**
  *
@@ -35,9 +33,9 @@ import javax.swing.Timer;
  */
 public class NoImageResponse {
 
-    private JLabel container;
-    private ImageIcon[] frames;
-    private Timer timer;
+    private final JLabel container;
+    private final ImageIcon[] frames;
+    private final Timer timer;
 
     public NoImageResponse(JLabel container) {
         frames = new ImageIcon[2];
@@ -47,6 +45,27 @@ public class NoImageResponse {
         Animate animate = new Animate();
         timer = new Timer(180, animate);
         animate.seTTimer(timer);
+    }
+
+    protected void noImageAnimate() {
+        setInitialFrame();
+        start();
+    }
+
+    protected void noImageStillFrame() {
+        setInitialFrame();
+    }
+
+    protected void stopAnimation() {
+        timer.stop();
+    }
+
+    private void setInitialFrame() {
+        container.setIcon(frames[0]);
+    }
+
+    private void start() {
+        timer.start();
     }
 
     private class Animate implements ActionListener {
@@ -73,27 +92,6 @@ public class NoImageResponse {
                 timer.stop();
             }
         }
-    }
-
-    protected void noImageAnimate() {
-        setInitialFrame();
-        start();
-    }
-
-    protected void noImageStillFrame() {
-        setInitialFrame();
-    }
-
-    protected void stopAnimation() {
-        timer.stop();
-    }
-
-    private void setInitialFrame() {
-        container.setIcon(frames[0]);
-    }
-
-    private void start() {
-        timer.start();
     }
 
 }

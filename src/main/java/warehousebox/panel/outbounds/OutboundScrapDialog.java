@@ -23,38 +23,31 @@
  */
 package warehousebox.panel.outbounds;
 
-import java.awt.Frame;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import net.miginfocom.swing.MigLayout;
 import com.github.lgooddatepicker.components.DatePicker;
 import com.github.lgooddatepicker.components.DatePickerSettings;
 import com.github.lgooddatepicker.optionalusertools.DateChangeListener;
 import com.github.lgooddatepicker.zinternaltools.DateChangeEvent;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.util.Locale;
-import java.util.Vector;
-import java.util.regex.Pattern;
-import javax.swing.JComboBox;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
+import net.miginfocom.swing.MigLayout;
 import warehousebox.db.CRUDOutbounds;
 import warehousebox.db.CRUDRecipients;
 import warehousebox.db.model.ItemMeta;
 import warehousebox.db.model.Outbound;
 import warehousebox.db.model.Recipient;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.Vector;
+import java.util.regex.Pattern;
 
 /**
  *
@@ -62,23 +55,29 @@ import warehousebox.db.model.Recipient;
  */
 public class OutboundScrapDialog extends JDialog {
 
-    private JPanel container;
-    private JTextField tfQuantity, tfNote;
-    private JLabel lbQuantity, lbQuantityUnit, lbBalance, lbNote, lbSource, lbDate;
-    private JButton btnSubmit;
-    private DatePicker datePicker;
-    private DatePickerSettings datePickerSettings;
-    private LocalDate selectedDate;
-    private DateChangeHandler dateChangeHandler;
     private static ArrayList<OutboundCRUDListener> outboundScrapCRUDListeners;
-    private ItemMeta itemMeta;
-    private Outbound outbound;
-    private QuantityValidateHandler quantityValidateHandler;
     private final Pattern pattern = Pattern.compile("(^[0-9]{1,8}(\\.[0-9]{1,2})?)");
     private final Color colorError = new Color(255, 255, 0);
-    private Vector issuanceTypeModel;
-    private JComboBox comboIssuanceType;
     private final IssuanceTypeItem issuanceTypeScrap = new IssuanceTypeItem((short) 3, "Scrap");
+    private final JPanel container;
+    private final JTextField tfQuantity;
+    private final JTextField tfNote;
+    private final JLabel lbQuantity;
+    private final JLabel lbQuantityUnit;
+    private final JLabel lbBalance;
+    private final JLabel lbNote;
+    private final JLabel lbDate;
+    private final JButton btnSubmit;
+    private final DatePicker datePicker;
+    private final DateChangeHandler dateChangeHandler;
+    private final QuantityValidateHandler quantityValidateHandler;
+    private final Vector issuanceTypeModel;
+    private final JComboBox comboIssuanceType;
+    private JLabel lbSource;
+    private DatePickerSettings datePickerSettings;
+    private LocalDate selectedDate;
+    private ItemMeta itemMeta;
+    private Outbound outbound;
 
     public OutboundScrapDialog(Frame owner, String title, boolean modal) {
         super(owner, title, modal);
@@ -204,7 +203,7 @@ public class OutboundScrapDialog extends JDialog {
                     && !tfNote.getText().isBlank()
                     && ((IssuanceTypeItem) comboIssuanceType.getSelectedItem()).getId() == (short) 3;
 
-            if (isFieldsFilled == false) {
+            if (!isFieldsFilled) {
                 String message = "Missing fields:\n";
                 if (tfQuantity.getText().isBlank()) {
                     message += "\n";
@@ -321,8 +320,8 @@ public class OutboundScrapDialog extends JDialog {
 
     private class IssuanceTypeItem {
 
-        private short id;
-        private String description;
+        private final short id;
+        private final String description;
 
         public IssuanceTypeItem(short id, String description) {
             this.id = id;

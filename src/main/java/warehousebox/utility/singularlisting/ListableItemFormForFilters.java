@@ -23,10 +23,17 @@
  */
 package warehousebox.utility.singularlisting;
 
-import java.awt.Adjustable;
-import java.awt.BorderLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
+import warehousebox.db.CRUDListable;
+import warehousebox.db.QueryWordsProcessor;
+import warehousebox.panel.menus.ResultLimitSizePreference;
+import warehousebox.utility.scrollbarthin.ScrollBarThin;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -34,23 +41,6 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.prefs.Preferences;
-import javax.swing.Box;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
-import warehousebox.utility.scrollbarthin.ScrollBarThin;
-import warehousebox.db.CRUDListable;
-import warehousebox.db.QueryWordsProcessor;
-import warehousebox.panel.menus.ResultLimitSizePreference;
 
 /**
  *
@@ -58,22 +48,27 @@ import warehousebox.panel.menus.ResultLimitSizePreference;
  */
 public class ListableItemFormForFilters extends JPanel implements ListableConsumer {
 
-    private JPanel container, panelSearch, panelControls, panelList;
-    private JLabel label;
-    private JTextField tfSearch;
-    private ScrollBarThin scrollBarThinTfSearch;
-    private JButton btnSearch, btnLoadMore, btnOK;
-    private ListOfListable listOfListable;
-    private JList listing;
-    private Listable listableImplementation;
-    // private ActionListener btnListener;
-    private ListableItemFormForFilters thisListableItemManageClass;
-    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
     private static int LIMIT,
             OFFSET;
+    private final JPanel container;
+    private final JPanel panelSearch;
+    private final JPanel panelControls;
+    private final JPanel panelList;
+    private final JLabel label;
+    private final JTextField tfSearch;
+    private final ScrollBarThin scrollBarThinTfSearch;
+    private final JButton btnSearch;
+    private final JButton btnLoadMore;
+    private final JButton btnOK;
+    private final ListOfListable listOfListable;
+    private final JList listing;
+    // private ActionListener btnListener;
+    private final ListableItemFormForFilters thisListableItemManageClass;
+    private final ArrayList<ListableItemFormForFiltersListener> listableItemFormForFiltersListeners;
+    private Listable listableImplementation;
+    private int searchResultTotalRowsCount, incrementedReturnedRowsCount;
     private String[] searchedWordsImmutableCopy;
     private JDialog dialoge;
-    private ArrayList<ListableItemFormForFiltersListener> listableItemFormForFiltersListeners;
     private Preferences prefs;
     private String prefsOK_key;
 
@@ -269,11 +264,7 @@ public class ListableItemFormForFilters extends JPanel implements ListableConsum
             JList list = (JList) event.getSource();
             if (!event.getValueIsAdjusting()) {
                 Listable listable = (Listable) list.getSelectedValue();
-                if (listable != null) {
-                    btnOK.setEnabled(true);
-                } else {
-                    btnOK.setEnabled(false);
-                }
+                btnOK.setEnabled(listable != null);
             }
         }
     }

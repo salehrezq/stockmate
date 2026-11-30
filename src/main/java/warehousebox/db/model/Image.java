@@ -23,6 +23,10 @@
  */
 package warehousebox.db.model;
 
+import warehousebox.db.CRUDImages;
+import warehousebox.utility.filemanage.ImageFileManager;
+
+import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -30,9 +34,6 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.imageio.ImageIO;
-import warehousebox.db.CRUDImages;
-import warehousebox.utility.filemanage.ImageFileManager;
 
 /**
  *

@@ -23,37 +23,11 @@
  */
 package warehousebox.panel.outbounds;
 
-import java.awt.Frame;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import net.miginfocom.swing.MigLayout;
 import com.github.lgooddatepicker.components.DatePicker;
 import com.github.lgooddatepicker.components.DatePickerSettings;
 import com.github.lgooddatepicker.optionalusertools.DateChangeListener;
 import com.github.lgooddatepicker.zinternaltools.DateChangeEvent;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.util.Locale;
-import java.util.Vector;
-import java.util.regex.Pattern;
-import javax.swing.JComboBox;
-import javax.swing.JList;
-import javax.swing.SwingUtilities;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
+import net.miginfocom.swing.MigLayout;
 import warehousebox.db.CRUDOutbounds;
 import warehousebox.db.model.ItemMeta;
 import warehousebox.db.model.Outbound;
@@ -61,33 +35,51 @@ import warehousebox.db.model.Recipient;
 import warehousebox.panel.menus.recipients.RecipientsImagePanel;
 import warehousebox.panel.outbounds.recipientsform.RecipientFormForFilters;
 
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.*;
+import java.awt.event.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.Vector;
+import java.util.regex.Pattern;
+
 /**
  *
  * @author Saleh
  */
 public class OutboundDialog extends JDialog {
 
-    private JPanel container;
-    private JTextField tfQuantity, tfNote;
-    private RecipientFormForFilters formFieldRecipient;
-    private JLabel lbQuantity, lbQuantityUnit, lbBalance, lbNote, lbSource, lbDate;
-    private JButton btnSubmit;
-    private DatePicker datePicker;
-    private DatePickerSettings datePickerSettings;
-    private LocalDate selectedDate;
-    private DateChangeHandler dateChangeHandler;
     private static ArrayList<OutboundCRUDListener> outboundCRUDListeners;
-    private ItemMeta itemMeta;
-    private Outbound outbound;
-    private QuantityValidateHandler quantityValidateHandler;
     private final Pattern pattern = Pattern.compile("(^[0-9]{1,8}(\\.[0-9]{1,2})?)");
     private final Color colorError = new Color(255, 255, 0);
-    private Vector issuanceTypeModel;
-    private JComboBox comboIssuanceType;
     private final IssuanceTypeItem issuanceTypeNotSetYet = new IssuanceTypeItem((short) 0, "Issuance type...");
     private final IssuanceTypeItem issuanceTypeConsumable = new IssuanceTypeItem((short) 1, "Consumable");
     private final IssuanceTypeItem issuanceTypeReturnable = new IssuanceTypeItem((short) 2, "Returnable");
-    private RecipientsImagePanel recipientsImagePanel;
+    private final JPanel container;
+    private final JTextField tfQuantity;
+    private final JTextField tfNote;
+    private final RecipientFormForFilters formFieldRecipient;
+    private final JLabel lbQuantity;
+    private final JLabel lbQuantityUnit;
+    private final JLabel lbBalance;
+    private final JLabel lbNote;
+    private final JLabel lbDate;
+    private final JButton btnSubmit;
+    private final DatePicker datePicker;
+    private final DateChangeHandler dateChangeHandler;
+    private final QuantityValidateHandler quantityValidateHandler;
+    private final Vector issuanceTypeModel;
+    private final JComboBox comboIssuanceType;
+    private final RecipientsImagePanel recipientsImagePanel;
+    private JLabel lbSource;
+    private DatePickerSettings datePickerSettings;
+    private LocalDate selectedDate;
+    private ItemMeta itemMeta;
+    private Outbound outbound;
 
     public OutboundDialog(Frame owner, String title, boolean modal) {
         super(owner, title, modal);
@@ -227,7 +219,7 @@ public class OutboundDialog extends JDialog {
             isFieldsFilled = (!tfQuantity.getText().isBlank() && !tfNote.getText().isBlank() && formFieldRecipient.getSelectedValue() != null)
                     && ((IssuanceTypeItem) comboIssuanceType.getSelectedItem()).getId() > (short) 0;
 
-            if (isFieldsFilled == false) {
+            if (!isFieldsFilled) {
                 String message = "Missing fields:\n";
                 if (tfQuantity.getText().isBlank()) {
                     message += "\n";
@@ -257,7 +249,7 @@ public class OutboundDialog extends JDialog {
                 itemOutbound.setQuantity(quantity);
                 itemOutbound.setNote(tfNote.getText());
                 itemOutbound.setDate(selectedDate);
-                Recipient recipient = (Recipient) formFieldRecipient.getSelectedValue();
+                Recipient recipient = formFieldRecipient.getSelectedValue();
                 itemOutbound.setRecipient(recipient);
                 itemOutbound.setIssuanceType(((IssuanceTypeItem) comboIssuanceType.getSelectedItem()).getId());
                 Outbound outbound = CRUDOutbounds.create(itemOutbound);
@@ -280,7 +272,7 @@ public class OutboundDialog extends JDialog {
                 BigDecimal bigDecimal = new BigDecimal(tfQuantity.getText());
                 BigDecimal oldQuantity = outbound.getQuantity();
                 outbound.setQuantity(bigDecimal);
-                Recipient recipient = (Recipient) formFieldRecipient.getSelectedValue();
+                Recipient recipient = formFieldRecipient.getSelectedValue();
                 outbound.setRecipient(recipient);
                 outbound.setNote(tfNote.getText());
                 outbound.setDate(selectedDate);
@@ -340,8 +332,8 @@ public class OutboundDialog extends JDialog {
 
     private class IssuanceTypeItem {
 
-        private short id;
-        private String description;
+        private final short id;
+        private final String description;
 
         public IssuanceTypeItem(short id, String description) {
             this.id = id;

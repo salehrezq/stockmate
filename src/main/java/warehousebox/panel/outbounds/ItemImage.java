@@ -23,30 +23,27 @@
  */
 package warehousebox.panel.outbounds;
 
+import warehousebox.db.CRUDImages;
+import warehousebox.db.model.Image;
 import warehousebox.panel.items.RowIdSelectionListener;
+import warehousebox.utility.horizontalspinner.Renderer;
+import warehousebox.utility.horizontalspinner.SpinnerH;
 import warehousebox.utility.imagepane.ScrollableScalableImageContainer;
-import java.awt.BorderLayout;
+
+import javax.swing.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import javax.swing.Box;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JSpinner;
-import javax.swing.SwingWorker;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
-import warehousebox.utility.horizontalspinner.Renderer;
-import warehousebox.utility.horizontalspinner.SpinnerH;
-import warehousebox.db.CRUDImages;
-import warehousebox.db.model.Image;
 
 /**
  *
@@ -54,12 +51,13 @@ import warehousebox.db.model.Image;
  */
 public class ItemImage implements RowIdSelectionListener {
 
-    private JPanel panelContainer, panelContols;
-    private ScrollableScalableImageContainer scalableImageContainer;
+    private final JPanel panelContainer;
+    private final JPanel panelContols;
+    private final ScrollableScalableImageContainer scalableImageContainer;
+    private final Map data;
+    private final SpinnerH spinnerH;
+    private final HashMap<Integer, Image> imagesMap;
     private BufferedImage imageSelected;
-    private Map data;
-    private SpinnerH spinnerH;
-    private HashMap<Integer, Image> imagesMap;
     private ArrayList<Image> imagesSelected;
     private int spinnerValueOnSpinning;
     private SwingWorker swingWorker;

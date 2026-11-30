@@ -23,20 +23,19 @@
  */
 package warehousebox.panel.tabs;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import javax.swing.JPanel;
-import javax.swing.JTabbedPane;
 import warehousebox.panel.inbounds.InboundDialog;
 import warehousebox.panel.inbounds.InboundsList;
 import warehousebox.panel.inbounds.InboundsTap;
+import warehousebox.panel.items.ItemImage;
 import warehousebox.panel.items.ItemsList;
 import warehousebox.panel.items.ItemsTab;
-import warehousebox.panel.outbounds.OutboundsTap;
-import warehousebox.panel.items.ItemImage;
 import warehousebox.panel.outbounds.OutboundDialog;
 import warehousebox.panel.outbounds.OutboundScrapDialog;
 import warehousebox.panel.outbounds.OutboundsList;
+import warehousebox.panel.outbounds.OutboundsTap;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -44,10 +43,10 @@ import warehousebox.panel.outbounds.OutboundsList;
  */
 public class Tabs extends JPanel {
 
-    private JTabbedPane tabs;
-    private ItemsTab itemsTab;
-    private InboundsTap inboundsTap;
-    private OutboundsTap outboundsTap;
+    private final JTabbedPane tabs;
+    private final ItemsTab itemsTab;
+    private final InboundsTap inboundsTap;
+    private final OutboundsTap outboundsTap;
 
     public Tabs() {
 

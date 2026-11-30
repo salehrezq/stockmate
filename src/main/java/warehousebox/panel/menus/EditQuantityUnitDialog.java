@@ -23,7 +23,7 @@
  */
 package warehousebox.panel.menus;
 
-import javax.swing.JDialog;
+import javax.swing.*;
 
 /**
  *

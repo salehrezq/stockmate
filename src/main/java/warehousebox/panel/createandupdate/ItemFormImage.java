@@ -23,9 +23,20 @@
  */
 package warehousebox.panel.createandupdate;
 
-import warehousebox.utility.imagefilechooser.ImageRemovedListener;
+import warehousebox.db.CRUDImages;
+import warehousebox.db.model.Image;
+import warehousebox.utility.horizontalspinner.Renderer;
+import warehousebox.utility.horizontalspinner.SpinnerH;
+import warehousebox.utility.imagefilechooser.FilesSelectionLimitListener;
 import warehousebox.utility.imagefilechooser.IMGFileChooser;
-import java.awt.BorderLayout;
+import warehousebox.utility.imagefilechooser.ImageRemovedListener;
+import warehousebox.utility.imagefilechooser.ImagesSelectedListener;
+import warehousebox.utility.imagepane.ScrollableScalableImageContainer;
+
+import javax.swing.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -35,22 +46,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.swing.Box;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JSpinner;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
-import warehousebox.utility.horizontalspinner.Renderer;
-import warehousebox.utility.horizontalspinner.SpinnerH;
-import warehousebox.utility.imagefilechooser.FilesSelectionLimitListener;
-import warehousebox.utility.imagepane.ScrollableScalableImageContainer;
-import warehousebox.utility.imagefilechooser.ImagesSelectedListener;
-import warehousebox.db.CRUDImages;
-import warehousebox.db.model.Image;
 
 /**
  *
@@ -62,19 +57,23 @@ public class ItemFormImage implements
         Collectable,
         FilesSelectionLimitListener {
 
-    private JPanel panelContainer, panelContols;
-    private JButton btnBrowse, btnSetDefaultImage;
-    private JLabel btnRemove;
-    private ImageIcon imageIconRemoveNormal, imageIconRemoveHover, imageIconRemovePress;
-    private ScrollableScalableImageContainer scalableImageContainer;
-    private IMGFileChooser iMGFileChooser;
+    private final JPanel panelContainer;
+    private final JPanel panelContols;
+    private final JButton btnBrowse;
+    private final JButton btnSetDefaultImage;
+    private final JLabel btnRemove;
+    private final ImageIcon imageIconRemoveNormal;
+    private final ImageIcon imageIconRemoveHover;
+    private final ImageIcon imageIconRemovePress;
+    private final ScrollableScalableImageContainer scalableImageContainer;
+    private final IMGFileChooser iMGFileChooser;
+    private final Map data;
+    private final SpinnerH spinnerH;
+    private final HashMap<Integer, Image> imagesMap;
+    private final ArrayList<ImageRemovedListener> imageRemovedListeners;
     private BufferedImage imageSelected;
-    private Map data;
-    private SpinnerH spinnerH;
-    private HashMap<Integer, Image> imagesMap;
     private List<Image> imagesSelected, imagesRetrievedFromDB;
     private int spinnerValueOnSpinning;
-    private ArrayList<ImageRemovedListener> imageRemovedListeners;
 
     public ItemFormImage() {
         imageRemovedListeners = new ArrayList<>();
@@ -260,11 +259,7 @@ public class ItemFormImage implements
         public void actionPerformed(ActionEvent e) {
             Image imageToBeSetAsDefault = imagesMap.get(spinnerValueOnSpinning);
             imagesSelected.stream().forEach(image -> {
-                if (imageToBeSetAsDefault == image) {
-                    image.setDefaultImage(true);
-                } else {
-                    image.setDefaultImage(false);
-                }
+                image.setDefaultImage(imageToBeSetAsDefault == image);
             });
             btnSetDefaultImage.setEnabled(false);
         }

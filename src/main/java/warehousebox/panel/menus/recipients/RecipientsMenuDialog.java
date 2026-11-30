@@ -23,9 +23,8 @@
  */
 package warehousebox.panel.menus.recipients;
 
-import java.awt.Dimension;
-import java.awt.Frame;
-import javax.swing.JDialog;
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -33,8 +32,8 @@ import javax.swing.JDialog;
  */
 public class RecipientsMenuDialog extends JDialog {
 
-    private RecipientsControls recipientsControls;
-    private RecipientsLogic recipientsLogic;
+    private final RecipientsControls recipientsControls;
+    private final RecipientsLogic recipientsLogic;
 
     public RecipientsMenuDialog(Frame owner, String title, boolean modal) {
         super(owner, title, modal);

@@ -23,8 +23,9 @@
  */
 package warehousebox.panel.inbounds;
 
-import java.util.List;
 import warehousebox.db.model.Inbound;
+
+import java.util.List;
 
 /**
  *
@@ -32,9 +33,9 @@ import warehousebox.db.model.Inbound;
  */
 public interface ItemsSearchListener {
 
-    public void resetTableRows();
+    void resetTableRows();
 
-    public void notifySearchResultTotalRowsCount(int count);
+    void notifySearchResultTotalRowsCount(int count);
 
-    public void notifySearchResult(List<Inbound> data);
+    void notifySearchResult(List<Inbound> data);
 }

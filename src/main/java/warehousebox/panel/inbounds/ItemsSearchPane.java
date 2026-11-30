@@ -23,17 +23,10 @@
  */
 package warehousebox.panel.inbounds;
 
-import java.awt.Adjustable;
-import java.awt.Color;
-import java.awt.Image;
-import javax.swing.Box;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
 import warehousebox.utility.scrollbarthin.ScrollBarThin;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
@@ -41,18 +34,23 @@ import warehousebox.utility.scrollbarthin.ScrollBarThin;
  */
 public class ItemsSearchPane {
 
-    private JPanel container;
-    private JTextField tfSearchQuery, tfSourceFilter;
-    private ImageIcon imageIconRemoveNormal, imageIconRemoveHover, imageIconRemovePress;
-    private ScrollBarThin scrollBarThinTfSearchQuery, scrollBarThinTfSourceFilter;
-    private JButton btnSearchQuery, btnSourceFilter;
-    private JLabel btnRemoveSource;
-    private JCheckBox checkInboundIdFilter,
-            checkItemIdFilter,
-            checkNameFilter,
-            checkSpecificationFilter;
-    private DateRange dateRange;
     private final Color colorTextField = new Color(84, 84, 84);
+    private final JPanel container;
+    private final JTextField tfSearchQuery;
+    private final JTextField tfSourceFilter;
+    private final ImageIcon imageIconRemoveNormal;
+    private final ImageIcon imageIconRemoveHover;
+    private final ImageIcon imageIconRemovePress;
+    private final ScrollBarThin scrollBarThinTfSearchQuery;
+    private final ScrollBarThin scrollBarThinTfSourceFilter;
+    private final JButton btnSearchQuery;
+    private final JButton btnSourceFilter;
+    private final JLabel btnRemoveSource;
+    private final JCheckBox checkInboundIdFilter;
+    private final JCheckBox checkItemIdFilter;
+    private final JCheckBox checkNameFilter;
+    private final JCheckBox checkSpecificationFilter;
+    private final DateRange dateRange;
 
     public ItemsSearchPane() {
         container = new JPanel();

@@ -23,14 +23,15 @@
  */
 package warehousebox.db;
 
+import warehousebox.db.model.Recipient;
+import warehousebox.db.model.RecipientImage;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import warehousebox.db.model.Recipient;
-import warehousebox.db.model.RecipientImage;
 
 /**
  *
