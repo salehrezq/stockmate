@@ -65,6 +65,9 @@ public class InboundsList extends JPanel
     private final List<InboundDeleteListener> inboundDeleteListeners;
     private final JButton btnLoadMore;
     private final InboundDialog inboundEditDialog;
+    private final JPanel pnlBottomBar, pnlStatisticsBar, pnlLoadMoreBar;
+    private final JLabel lblSumAll, lblSumSelected;
+
     Action actionPopupMenu = new AbstractAction() {
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -132,14 +135,42 @@ public class InboundsList extends JPanel
 
         inboundEditDialog = new InboundDialog(null, "Update Inbound", true);
 
+        pnlBottomBar = new JPanel();
+        pnlBottomBar.setLayout(new BoxLayout(pnlBottomBar, BoxLayout.Y_AXIS));
+        pnlStatisticsBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 0));
+
+        lblSumAll = new JLabel();
+        lblSumSelected = new JLabel();
+
+        lblSumAll.setText("Total sum: -");
+        lblSumSelected.setText("Selected total sum: -");
+
+        pnlStatisticsBar.add(lblSumAll);
+        pnlStatisticsBar.add(lblSumSelected);
+
+        pnlLoadMoreBar = new JPanel(new BorderLayout());
+
         btnLoadMore = new JButton("Load more");
         btnLoadMore.setEnabled(false);
-        add(btnLoadMore, BorderLayout.PAGE_END);
+        pnlLoadMoreBar.add(btnLoadMore);
+
+        pnlBottomBar.add(pnlStatisticsBar);
+        pnlBottomBar.add(pnlLoadMoreBar);
+
+        add(pnlBottomBar, BorderLayout.PAGE_END);
     }
 
     @Override
     public void setListableImpl(Listable listable) {
         this.listableImplementation = listable;
+    }
+
+    protected JLabel getLblSumAll() {
+        return lblSumAll;
+    }
+
+    protected JLabel getLblSumSelected() {
+        return lblSumSelected;
     }
 
     protected JButton getBtnLoadMore() {

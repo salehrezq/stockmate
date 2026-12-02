@@ -81,7 +81,7 @@ public class ItemsSearchLogic implements ListableItemFormForFiltersListener {
             isDateRangeCheckSelectedCopy;
     private String searchQuery, previousSearchQuery;
     private JTextField tfSearchQuery, tfSourceFilter;
-    private JLabel btnRemoveSource;
+    private JLabel btnRemoveSource, lblSumAll, lblSumSelected;
     private JButton btnSearch;
     private JButton btnLoadMore;
     private JCheckBox checkInboundIdFilter,
@@ -151,6 +151,14 @@ public class ItemsSearchLogic implements ListableItemFormForFiltersListener {
     protected void setBtnSearch(JButton btnSearch) {
         this.btnSearch = btnSearch;
         this.btnSearch.addActionListener(new SearchHandler());
+    }
+
+    protected void setLblSumAll(JLabel lblSumAll) {
+        this.lblSumAll = lblSumAll;
+    }
+
+    protected void setLblSumSelected(JLabel lblSumSelected) {
+        this.lblSumSelected = lblSumSelected;
     }
 
     protected void setBtnLoadMore(JButton btnLoadMore) {
