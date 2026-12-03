@@ -27,6 +27,7 @@ import warehousebox.db.CRUDInbounds;
 import warehousebox.db.model.Inbound;
 import warehousebox.db.model.Item;
 import warehousebox.db.model.QuantityUnit;
+import warehousebox.db.model.QueryStatistics;
 import warehousebox.panel.items.RowIdSelectionListener;
 import warehousebox.panel.menus.ListableUpdateListener;
 import warehousebox.panel.menus.ResultLimitSizePreference;
@@ -66,7 +67,7 @@ public class InboundsList extends JPanel
     private final JButton btnLoadMore;
     private final InboundDialog inboundEditDialog;
     private final JPanel pnlBottomBar, pnlStatisticsBar, pnlLoadMoreBar;
-    private final JLabel lblSumAll, lblSumSelected;
+    private final JLabel lbCountRecords, lblSumQuantities;
 
     Action actionPopupMenu = new AbstractAction() {
         @Override
@@ -82,6 +83,7 @@ public class InboundsList extends JPanel
             tableRow;
     private RowAttributesDisplay rowAttributesDisplay;
     private Point mousePoint;
+    private BigDecimal queryTotalSum;
 
     public InboundsList() {
 
@@ -139,14 +141,14 @@ public class InboundsList extends JPanel
         pnlBottomBar.setLayout(new BoxLayout(pnlBottomBar, BoxLayout.Y_AXIS));
         pnlStatisticsBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 0));
 
-        lblSumAll = new JLabel();
-        lblSumSelected = new JLabel();
+        lbCountRecords = new JLabel();
+        lblSumQuantities = new JLabel();
 
-        lblSumAll.setText("Total sum: -");
-        lblSumSelected.setText("Selected total sum: -");
+        lbCountRecords.setText("Total count: -");
+        lblSumQuantities.setText("Total quantities: -");
 
-        pnlStatisticsBar.add(lblSumAll);
-        pnlStatisticsBar.add(lblSumSelected);
+        pnlStatisticsBar.add(lbCountRecords);
+        pnlStatisticsBar.add(lblSumQuantities);
 
         pnlLoadMoreBar = new JPanel(new BorderLayout());
 
@@ -163,14 +165,6 @@ public class InboundsList extends JPanel
     @Override
     public void setListableImpl(Listable listable) {
         this.listableImplementation = listable;
-    }
-
-    protected JLabel getLblSumAll() {
-        return lblSumAll;
-    }
-
-    protected JLabel getLblSumSelected() {
-        return lblSumSelected;
     }
 
     protected JButton getBtnLoadMore() {
@@ -219,9 +213,11 @@ public class InboundsList extends JPanel
     }
 
     @Override
-    public void notifySearchResultTotalRowsCount(int searchResultTotalRowsCount) {
-        this.searchResultTotalRowsCount = searchResultTotalRowsCount;
-        btnLoadMore.setEnabled(!(ResultLimitSizePreference.getResultLimitSize() >= searchResultTotalRowsCount));
+    public void notifySearchResultTotalRowsCount(QueryStatistics queryStatistics) {
+        lbCountRecords.setText("Total count: " + queryStatistics.countRecords());
+        lblSumQuantities.setText("Total quantities: " + queryStatistics.sumQuantities().toString());
+        this.searchResultTotalRowsCount = queryStatistics.countRecords();
+        btnLoadMore.setEnabled(!(ResultLimitSizePreference.getResultLimitSize() >= queryStatistics.countRecords()));
     }
 
     @Override

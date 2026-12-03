@@ -23,12 +23,10 @@
  */
 package warehousebox.db;
 
-import warehousebox.db.model.Inbound;
-import warehousebox.db.model.Item;
-import warehousebox.db.model.QuantityUnit;
-import warehousebox.db.model.Source;
+import warehousebox.db.model.*;
 import warehousebox.panel.inbounds.SearchFilters;
 
+import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -227,10 +225,12 @@ public class CRUDInbounds {
         return inbounds;
     }
 
-    public static int searchResultRowsCount(SearchFilters searchFilters) {
-        int searchResultRowsCount = 0;
+    public static QueryStatistics searchResultQueryRowsStatistics(SearchFilters searchFilters) {
+        QueryStatistics queryStatistics = new QueryStatistics(0, BigDecimal.ZERO);
 
-        String sql = "SELECT COUNT(inbounds.id) AS search_result_rows_count"
+        String sql = "SELECT"
+                + " COUNT(inbounds.id) AS search_result_rows_count,"
+                + " COALESCE(SUM(inbounds.quantity), 0) AS search_result_rows_quantity"
                 + " FROM inbounds JOIN items AS i"
                 + " ON inbounds.item_id = i.id"
                 + formulateSearchFilters(searchFilters);
@@ -241,13 +241,13 @@ public class CRUDInbounds {
             formulateSearchPreparedStatement(searchFilters, new PreparedStatementWrapper(p));
             try (ResultSet result = p.executeQuery()) {
                 while (result.next()) {
-                    searchResultRowsCount = result.getInt("search_result_rows_count");
+                    queryStatistics = new QueryStatistics(result.getInt("search_result_rows_count"), result.getBigDecimal("search_result_rows_quantity"));
                 }
             }
         } catch (SQLException ex) {
             Logger.getLogger(CRUDInbounds.class.getName()).log(Level.SEVERE, null, ex);
         }
-        return searchResultRowsCount;
+        return queryStatistics;
     }
 
     public static boolean update(Inbound inbound) {

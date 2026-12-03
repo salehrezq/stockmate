@@ -75,8 +75,6 @@ public class InboundsTap extends JPanel {
         inboundsSearchLogic.setImageIconRemoveNormal(inboundsSearchPane.getImageIconRemoveNormal());
         inboundsSearchLogic.setImageIconRemoveHover(inboundsSearchPane.getImageIconRemoveHover());
         inboundsSearchLogic.setImageIconRemovePress(inboundsSearchPane.getImageIconRemovePress());
-        inboundsSearchLogic.setLblSumAll(inboundsList.getLblSumAll());
-        inboundsSearchLogic.setLblSumSelected(inboundsList.getLblSumSelected());
         inboundsSearchLogic.setBtnLoadMore(inboundsList.getBtnLoadMore());
         inboundsSearchLogic.setDateRangeFilter(inboundsSearchPane.getDateRange());
         inboundsSearchLogic.initializeFiltersReactToRetrievedPreferences();
