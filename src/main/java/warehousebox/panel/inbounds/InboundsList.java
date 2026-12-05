@@ -67,7 +67,7 @@ public class InboundsList extends JPanel
     private final JButton btnLoadMore;
     private final InboundDialog inboundEditDialog;
     private final JPanel pnlBottomBar, pnlStatisticsBar, pnlLoadMoreBar;
-    private final JLabel lbCountRecords, lblSumQuantities;
+    private final JLabel lbCountRecords, lblSumQuantities, lbCountSelectedRecords, lbSumSelectedQuantities;
 
     Action actionPopupMenu = new AbstractAction() {
         @Override
@@ -143,12 +143,19 @@ public class InboundsList extends JPanel
 
         lbCountRecords = new JLabel();
         lblSumQuantities = new JLabel();
+        lbCountSelectedRecords = new JLabel();
+        lbSumSelectedQuantities = new JLabel();
 
         lbCountRecords.setText("Total count: -");
         lblSumQuantities.setText("Total quantities: -");
+        lbCountSelectedRecords.setText("Selected count: -");
+        lbSumSelectedQuantities.setText("Selected quantities: -");
 
         pnlStatisticsBar.add(lbCountRecords);
         pnlStatisticsBar.add(lblSumQuantities);
+        pnlStatisticsBar.add(new JSeparator(SwingConstants.VERTICAL));
+        pnlStatisticsBar.add(lbCountSelectedRecords);
+        pnlStatisticsBar.add(lbSumSelectedQuantities);
 
         pnlLoadMoreBar = new JPanel(new BorderLayout());
 
@@ -210,12 +217,19 @@ public class InboundsList extends JPanel
         model.removeAllElements();
         btnLoadMore.setEnabled(false);
         incrementedReturnedRowsCount = 0;
+        lbCountRecords.setText("Total count: -");
+        lblSumQuantities.setText("Total quantities: -");
     }
 
     @Override
     public void notifySearchResultTotalRowsCount(QueryStatistics queryStatistics) {
-        lbCountRecords.setText("Total count: " + queryStatistics.countRecords());
-        lblSumQuantities.setText("Total quantities: " + queryStatistics.sumQuantities().toString());
+        lbCountRecords.setText(
+                queryStatistics.countRecords() > 0
+                        ? "Total count: " + queryStatistics.countRecords()
+                        : "Total count: -");
+        lblSumQuantities.setText(queryStatistics.sumQuantities().compareTo(BigDecimal.ZERO) > 0
+        ? "Total quantities: " + queryStatistics.sumQuantities().toString()
+                : "Total quantities: -");
         this.searchResultTotalRowsCount = queryStatistics.countRecords();
         btnLoadMore.setEnabled(!(ResultLimitSizePreference.getResultLimitSize() >= queryStatistics.countRecords()));
     }
@@ -314,6 +328,17 @@ public class InboundsList extends JPanel
 
                     String itemSourceObject = (String) table.getModel().getValueAt(selectedModelRow, itemSourceColumnIndex);
                     rowAttributesDisplay.setTfItemSourceText(itemSourceObject);
+
+                    // Get count of selected records and total sum of selected quantities:
+                    int[] selectedRows = table.getSelectedRows();
+                    BigDecimal quantities = BigDecimal.ZERO;
+                    for (int selectedRow : selectedRows) {
+                        int modelRow = table.convertRowIndexToModel(selectedRow);
+                        BigDecimal quantity = (BigDecimal) table.getModel().getValueAt(modelRow, 2);
+                        quantities = quantities.add(quantity);
+                    }
+                    lbCountSelectedRecords.setText("Selected count: " + selectedRows.length);
+                    lbSumSelectedQuantities.setText("Selected quantities: " + quantities.toString());
                 }
             } else {
                 DefaultListSelectionModel selectionModel = (DefaultListSelectionModel) e.getSource();
@@ -321,6 +346,8 @@ public class InboundsList extends JPanel
                     rowAttributesDisplay.setTfItemNameText("");
                     rowAttributesDisplay.setTfItemSourceText("");
                     rowAttributesDisplay.setTfItemSpecificationsText("");
+                    lbCountSelectedRecords.setText("Selected count: -");
+                    lbSumSelectedQuantities.setText("Selected quantities: -");
                 }
             }
         }
