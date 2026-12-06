@@ -74,6 +74,7 @@ public class InboundsList extends JPanel
             // empty action
         }
     };
+    private int totalCount;
     private BigDecimal sumQuantities;
     private Integer selectedModelRow;
     private Listable listableImplementation;
@@ -146,6 +147,7 @@ public class InboundsList extends JPanel
         lbCountSelectedRecords = new JLabel();
         lbSumSelectedQuantities = new JLabel();
 
+        totalCount = 0;
         sumQuantities = BigDecimal.ZERO;
         lbCountRecords.setText("Total count: -");
         lblSumQuantities.setText("Total quantities: -");
@@ -222,6 +224,7 @@ public class InboundsList extends JPanel
         model.removeAllElements();
         btnLoadMore.setEnabled(false);
         incrementedReturnedRowsCount = 0;
+        totalCount = 0;
         lbCountRecords.setText("Total count: -");
         sumQuantities = BigDecimal.ZERO;
         lblSumQuantities.setText("Total quantities: -");
@@ -229,6 +232,7 @@ public class InboundsList extends JPanel
 
     @Override
     public void notifySearchResultTotalRowsCount(QueryStatistics queryStatistics) {
+        totalCount = queryStatistics.countRecords();
         lbCountRecords.setText(
                 queryStatistics.countRecords() > 0
                         ? "Total count: " + queryStatistics.countRecords()
@@ -447,7 +451,14 @@ public class InboundsList extends JPanel
                                 "Inbound deleted successfully",
                                 "Success",
                                 JOptionPane.INFORMATION_MESSAGE);
-
+                        totalCount = totalCount - 1;
+                        lbCountRecords.setText((totalCount > 0)
+                                ? "Total count: " + String.valueOf(totalCount)
+                                : "Total count: -");
+                        sumQuantities = sumQuantities.subtract(inbound.getQuantity());
+                        lblSumQuantities.setText(sumQuantities.compareTo(BigDecimal.ZERO) > 0
+                                ? "Total quantities: " + sumQuantities
+                                : "Total quantities: -");
                     } else {
                         JOptionPane.showMessageDialog(
                                 null,
