@@ -24,10 +24,7 @@
 package warehousebox.panel.outbounds;
 
 import warehousebox.db.CRUDOutbounds;
-import warehousebox.db.model.Item;
-import warehousebox.db.model.Outbound;
-import warehousebox.db.model.QuantityUnit;
-import warehousebox.db.model.Recipient;
+import warehousebox.db.model.*;
 import warehousebox.panel.items.RowIdSelectionListener;
 import warehousebox.panel.menus.ListableUpdateListener;
 import warehousebox.panel.menus.ResultLimitSizePreference;
@@ -82,6 +79,8 @@ public class OutboundsList extends JPanel
             tableRow;
     private RowAttributesDisplay rowAttributesDisplay;
     private Point mousePoint;
+    private final JPanel pnlBottomBar, pnlStatisticsBar, pnlLoadMoreBar;
+    private final JLabel lbCountRecords, lblSumQuantities;
 
     public OutboundsList() {
 
@@ -139,9 +138,29 @@ public class OutboundsList extends JPanel
         outboundEditdDialog = new OutboundDialog(null, "Update Outbound", true);
         outboundScrapDialog = new OutboundScrapDialog(null, "Update Scrap Outbound", true);
 
+        pnlBottomBar = new JPanel();
+        pnlBottomBar.setLayout(new BoxLayout(pnlBottomBar, BoxLayout.Y_AXIS));
+        pnlStatisticsBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 0));
+
+        lbCountRecords = new JLabel();
+        lblSumQuantities = new JLabel();
+
+        lbCountRecords.setText("Total sum: -");
+        lblSumQuantities.setText("Selected total sum: -");
+
+        pnlStatisticsBar.add(lbCountRecords);
+        pnlStatisticsBar.add(lblSumQuantities);
+
+        pnlLoadMoreBar = new JPanel(new BorderLayout());
+
         btnLoadMore = new JButton("Load more");
         btnLoadMore.setEnabled(false);
-        add(btnLoadMore, BorderLayout.PAGE_END);
+        pnlLoadMoreBar.add(btnLoadMore);
+
+        pnlBottomBar.add(pnlStatisticsBar);
+        pnlBottomBar.add(pnlLoadMoreBar);
+
+        add(pnlBottomBar, BorderLayout.PAGE_END);
     }
 
     @Override
@@ -201,9 +220,11 @@ public class OutboundsList extends JPanel
     }
 
     @Override
-    public void notifySearchResultTotalRowsCount(int searchResultTotalRowsCount) {
-        this.searchResultTotalRowsCount = searchResultTotalRowsCount;
-        btnLoadMore.setEnabled(!(ResultLimitSizePreference.getResultLimitSize() >= searchResultTotalRowsCount));
+    public void notifySearchResultTotalRowsCount(QueryStatistics queryStatistics) {
+        lbCountRecords.setText("Total count: " + queryStatistics.countRecords());
+        lblSumQuantities.setText("Total quantities: " + queryStatistics.sumQuantities().toString());
+        this.searchResultTotalRowsCount = queryStatistics.countRecords();
+        btnLoadMore.setEnabled(!(ResultLimitSizePreference.getResultLimitSize() >= queryStatistics.countRecords()));
     }
 
     @Override

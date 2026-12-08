@@ -24,6 +24,7 @@
 package warehousebox.panel.outbounds;
 
 import warehousebox.db.model.Outbound;
+import warehousebox.db.model.QueryStatistics;
 
 import java.util.List;
 
@@ -35,7 +36,7 @@ public interface ItemsSearchListener {
 
     void resetTableRows();
 
-    void notifySearchResultTotalRowsCount(int count);
+    void notifySearchResultTotalRowsCount(QueryStatistics queryStatistics);
 
     void notifySearchResult(List<Outbound> data);
 

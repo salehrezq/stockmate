@@ -29,6 +29,7 @@ import com.github.lgooddatepicker.zinternaltools.DateChangeEvent;
 import warehousebox.db.CRUDOutbounds;
 import warehousebox.db.CRUDRecipients;
 import warehousebox.db.model.Outbound;
+import warehousebox.db.model.QueryStatistics;
 import warehousebox.db.model.Recipient;
 import warehousebox.db.model.RecipientImage;
 import warehousebox.panel.menus.ResultLimitSizePreference;
@@ -278,9 +279,9 @@ public class ItemsSearchLogic implements
         });
     }
 
-    public void notifySearchResultTotalRowsCount(int searchResultTotalRowsCount) {
+    public void notifySearchResultTotalRowsCount(QueryStatistics queryStatistics) {
         this.itemsSearchListeners.forEach((itemsSearchListener) -> {
-            itemsSearchListener.notifySearchResultTotalRowsCount(searchResultTotalRowsCount);
+            itemsSearchListener.notifySearchResultTotalRowsCount(queryStatistics);
         });
     }
 
@@ -523,7 +524,7 @@ public class ItemsSearchLogic implements
                     return;
                 }
             }
-            notifySearchResultTotalRowsCount(CRUDOutbounds.searchResultRowsCount(searchFilters));
+            notifySearchResultTotalRowsCount(CRUDOutbounds.searchResultQueryRowsStatistics(searchFilters));
             LIMIT = ResultLimitSizePreference.getResultLimitSize();
             List<Outbound> searchResults = CRUDOutbounds.search(searchFilters, LIMIT, OFFSET);
             if (searchResults.isEmpty()) {
