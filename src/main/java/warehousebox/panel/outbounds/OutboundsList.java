@@ -81,6 +81,7 @@ public class OutboundsList extends JPanel
     private Point mousePoint;
     private final JPanel pnlBottomBar, pnlStatisticsBar, pnlLoadMoreBar;
     private final JLabel lbCountRecords, lblSumQuantities, lbCountSelectedRecords, lbSumSelectedQuantities;
+    private BigDecimal sumQuantities;
 
     public OutboundsList() {
 
@@ -142,13 +143,14 @@ public class OutboundsList extends JPanel
         pnlBottomBar.setLayout(new BoxLayout(pnlBottomBar, BoxLayout.Y_AXIS));
         pnlStatisticsBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 0));
 
+        sumQuantities = BigDecimal.ZERO;
         lbCountRecords = new JLabel();
         lblSumQuantities = new JLabel();
         lbCountSelectedRecords = new JLabel();
         lbSumSelectedQuantities = new JLabel();
 
-        lbCountRecords.setText("Total sum: -");
-        lblSumQuantities.setText("Selected total sum: -");
+        lbCountRecords.setText("Total count: -");
+        lblSumQuantities.setText("Total quantities: -");
         lbCountSelectedRecords.setText("Selected count: -");
         lbSumSelectedQuantities.setText("Selected quantities: -");
 
@@ -197,6 +199,10 @@ public class OutboundsList extends JPanel
         table.setValueAt(outbound.getDate(), tableRow, 6);
         rowAttributesDisplay.setTfRecipientText(outbound.getRecipient().getName());
         rowAttributesDisplay.setTfNoteText(outbound.getNote());
+        // Update statistics bar quantities
+        BigDecimal updateSumQuantities = sumQuantities.subtract(oldQuantity).add(outbound.getQuantity());
+        lblSumQuantities.setText("Total quantities: " + updateSumQuantities);
+        lbSumSelectedQuantities.setText("Selected quantities: " + outbound.getQuantity());
     }
 
     public void returnableReturn(Outbound outbound, BigDecimal oldQuantity) {
@@ -225,6 +231,7 @@ public class OutboundsList extends JPanel
         btnLoadMore.setEnabled(false);
         incrementedReturnedRowsCount = 0;
         lbCountRecords.setText("Total count: -");
+        sumQuantities = BigDecimal.ZERO;
         lblSumQuantities.setText("Total quantities: -");
     }
 
@@ -234,8 +241,9 @@ public class OutboundsList extends JPanel
                 queryStatistics.countRecords() > 0
                         ? "Total count: " + queryStatistics.countRecords()
                         : "Total count: -");
-        lblSumQuantities.setText(queryStatistics.sumQuantities().compareTo(BigDecimal.ZERO) > 0
-                ? "Total quantities: " + queryStatistics.sumQuantities().toString()
+        sumQuantities = queryStatistics.sumQuantities();
+        lblSumQuantities.setText(sumQuantities.compareTo(BigDecimal.ZERO) > 0
+                ? "Total quantities: " + sumQuantities
                 : "Total quantities: -");
         this.searchResultTotalRowsCount = queryStatistics.countRecords();
         btnLoadMore.setEnabled(!(ResultLimitSizePreference.getResultLimitSize() >= queryStatistics.countRecords()));
@@ -364,7 +372,7 @@ public class OutboundsList extends JPanel
                         quantities = quantities.add(quantity);
                     }
                     lbCountSelectedRecords.setText("Selected count: " + selectedRows.length);
-                    lbSumSelectedQuantities.setText("Selected quantities: " + quantities.toString());
+                    lbSumSelectedQuantities.setText("Selected quantities: " + quantities);
                 }
             } else {
                 DefaultListSelectionModel selectionModel = (DefaultListSelectionModel) e.getSource();
