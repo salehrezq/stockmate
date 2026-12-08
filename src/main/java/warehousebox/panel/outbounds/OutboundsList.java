@@ -81,6 +81,7 @@ public class OutboundsList extends JPanel
     private Point mousePoint;
     private final JPanel pnlBottomBar, pnlStatisticsBar, pnlLoadMoreBar;
     private final JLabel lbCountRecords, lblSumQuantities, lbCountSelectedRecords, lbSumSelectedQuantities;
+    private int totalCount;
     private BigDecimal sumQuantities;
 
     public OutboundsList() {
@@ -143,6 +144,7 @@ public class OutboundsList extends JPanel
         pnlBottomBar.setLayout(new BoxLayout(pnlBottomBar, BoxLayout.Y_AXIS));
         pnlStatisticsBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 0));
 
+        totalCount = 0;
         sumQuantities = BigDecimal.ZERO;
         lbCountRecords = new JLabel();
         lblSumQuantities = new JLabel();
@@ -230,6 +232,7 @@ public class OutboundsList extends JPanel
         model.removeAllElements();
         btnLoadMore.setEnabled(false);
         incrementedReturnedRowsCount = 0;
+        totalCount = 0;
         lbCountRecords.setText("Total count: -");
         sumQuantities = BigDecimal.ZERO;
         lblSumQuantities.setText("Total quantities: -");
@@ -237,6 +240,7 @@ public class OutboundsList extends JPanel
 
     @Override
     public void notifySearchResultTotalRowsCount(QueryStatistics queryStatistics) {
+        totalCount = queryStatistics.countRecords();
         lbCountRecords.setText(
                 queryStatistics.countRecords() > 0
                         ? "Total count: " + queryStatistics.countRecords()
@@ -501,7 +505,14 @@ public class OutboundsList extends JPanel
                                 "Outbound deleted successfully",
                                 "Success",
                                 JOptionPane.INFORMATION_MESSAGE);
-
+                        totalCount = totalCount - 1;
+                        lbCountRecords.setText((totalCount > 0)
+                                ? "Total count: " + String.valueOf(totalCount)
+                                : "Total count: -");
+                        sumQuantities = sumQuantities.subtract(outbound.getQuantity());
+                        lblSumQuantities.setText(sumQuantities.compareTo(BigDecimal.ZERO) > 0
+                                ? "Total quantities: " + sumQuantities
+                                : "Total quantities: -");
                     } else {
                         JOptionPane.showMessageDialog(
                                 null,
